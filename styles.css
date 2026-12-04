@@ -688,8 +688,8 @@ body.page-vereda .quote { background: var(--vr-tierra); }
   .servicio-row { grid-template-columns: 64px 1fr; }
   .fortaleza { grid-template-columns: 52px 1fr; }
 }
-/* Menú hamburguesa hasta 1279px — el nav completo (7 ítems) solo en desktop ancho */
-@media (max-width: 1279px) {
+/* Menú hamburguesa hasta 1439px — el nav completo (8 ítems) necesita unos 1.380 px */
+@media (max-width: 1439px) {
   .nav-toggle { display: flex; }
   .nav-links {
     position: fixed; inset: 0; z-index: 101;

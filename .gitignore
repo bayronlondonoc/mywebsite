@@ -1,7 +1,12 @@
 assets/photos/source/
 .vercel/
 node_modules/
-tools/
+
+# Propiedades nuevas: fotos originales (con GPS), documentos con nombres de
+# edificios y la lista privada de términos. Solo sube el instructivo.
+nuevas propiedades/*
+!nuevas propiedades/LEEME.txt
 
 .vercel
 .env*
+.DS_Store

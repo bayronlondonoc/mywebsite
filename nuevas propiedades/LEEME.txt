@@ -1,0 +1,84 @@
+CÓMO AGREGAR UNA PROPIEDAD NUEVA — bayronlondono.com/inmobiliaria
+==================================================================
+
+Esta carpeta NO se publica: no sube a GitHub (salvo este LEEME) ni a Vercel.
+Aquí van los originales, con sus datos de cámara y sus documentos.
+
+1. Crea una carpeta aquí dentro con el nombre de la propiedad, por ejemplo:
+   nuevas propiedades/Apartamento Laureles/
+
+2. Dentro de esa carpeta pon:
+   - Las fotos (mínimo 5), de cámara o de celular, todas las que tengas.
+     Yo hago una hoja de contacto, escojo unas 24 sin repetidas y las ordeno
+     como un recorrido, con las 5 más fuertes primero.
+     · Las de cámara se reducen a 1600 px de lado largo, en sRGB, JPEG 0,62 y
+       SIN datos de la cámara (ni GPS, ni modelo, ni fecha).
+     · Las de WhatsApp se copian tal cual: ya vienen livianas y sin datos.
+     · Las HEIC o PNG se pasan a JPEG. Nunca se agranda una foto.
+     · NO pongas imágenes hechas o retocadas con inteligencia artificial:
+       no se publican. Si encuentro alguna, la dejo por fuera y te aviso.
+   - Si quieres VIDEO en el encabezado de la ficha, pon el archivo original
+     (por Google Drive o AirDrop). Por WhatsApp llega comprimido y de lado.
+   - Un documento (Word o texto) con la información, o pégala en el chat:
+
+     * Nombre de la propiedad (yo le escribo el título para la web)
+     * ZONA: la que sale en el buscador (El Poblado, Envigado, Llanogrande...).
+       Si es una nueva, se agrega sola al filtro.
+     * Barrio y municipio (Loma El Esmeraldal, Envigado): es lo que dice la
+       ficha. Nada más: ni dirección, ni edificio, ni número de apartamento.
+     * OPERACIÓN: venta, arriendo u operación hotelera  <-- obligatorio
+     * Precio (venta), canon mensual (arriendo) o tarifa por noche (hotelera),
+       en PESOS. Si no está definido, escribe "a consultar".
+     * Habitaciones, baños, parqueaderos y área en m²  <-- los cuatro se
+       filtran. Si es un LOTE, el área en m² es obligatoria.
+     * ADMINISTRACIÓN mensual. En arriendo es obligatoria (si no paga, dilo):
+       sale debajo del canon en la tarjeta y en la ficha.
+     * Tipo: apartamento, apartaestudio, penthouse, casa, finca, lote...
+     * Descripción
+     * Comodidades, de esta lista (la del panel "Filtros"):
+         terraza · balcón · jacuzzi · piscina · gimnasio · zona de asador ·
+         jardín privado · vista panorámica · ascensor · parqueadero ·
+         cuarto útil · habitación de servicio · vestier · aire acondicionado ·
+         amoblado · acepta mascotas · acceso al embalse
+       Y para lotes y fincas: permite parcelar · apto para proyecto turístico
+       · árboles frutales. Si tiene otra, escríbela y la agrego al catálogo.
+       "Amoblado" y "acepta mascotas" solo se marcan si tú lo dices.
+     * Estrato y año de construcción, solo si los tienes a la mano.
+
+   El CÓDIGO (CA-101, CA-102...) solo lo llevan los ARRIENDOS. No lo
+   escribes tú: se asigna al subirla, en orden, y nunca se recicla
+   (el registro está en data/codigos.json). Venta y hotelera no llevan.
+
+3. Avísame en el chat: "procesa la propiedad de [nombre de la carpeta]".
+
+QUÉ HAGO YO
+   1. Leo fotos y datos. Si falta un dato que se filtra, te lo pregunto en
+      una línea; no invento nada.
+   2. Escribo el título (corto: qué es, dónde y su rasgo fuerte, como
+      "Apartamento con vista al valle"), el resumen de la tarjeta, la
+      entrada de la galería, la descripción y la lista de características.
+      Solo digo lo que dice tu documento: lo que se ve en una foto y no está
+      escrito no se menciona.
+   3. Preparo las fotos con tools/fotos-web.swift y tools/hoja-contacto.swift,
+      con un prefijo por propiedad (ej. "clc-sala-1.jpg"), y reviso que
+      ninguna tenga GPS ni pese de más.
+   4. Agrego la propiedad a data/properties.json y corro:
+        export PATH="$HOME/.local/bin:$PATH"
+        node tools/generate-property.js
+      El generador revisa todo (campos, fotos, GPS, peso, códigos y la lista
+      de términos privados) y si algo falla no escribe nada.
+   5. La reviso en el navegador (node tools/servidor.js), hago commit y push,
+      y confirmo que Vercel la publicó.
+   6. Muevo esta carpeta a "nuevas propiedades/_procesadas/". NUNCA la borro:
+      son tus originales en resolución completa.
+
+REGLAS QUE NO SE NEGOCIAN
+   - Nunca se publica el nombre del edificio o del proyecto, el número del
+     apartamento, la dirección exacta ni cuántas torres o unidades tiene el
+     proyecto: ni en el título, ni en la URL, ni en el texto, ni en los
+     nombres de archivo, ni en las fotos. La ficha dice el sector y nada más;
+     la dirección se da por WhatsApp.
+     Cada nombre nuevo se anota en "nuevas propiedades/terminos-privados.txt"
+     (no sube a GitHub): el generador lo busca antes de publicar.
+   - Nunca se usan imágenes hechas con IA.
+   - El único WhatsApp es +57 304 523 3103.
