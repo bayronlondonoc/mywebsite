@@ -9,8 +9,8 @@
     "location": "Llanogrande, Rionegro, Antioquia",
     "type": "Alojamiento turístico",
     "operation": "venta",
-    "price": "$1.600.000.000 COP",
-    "priceCop": 1600000000,
+    "price": "$1.480.000.000 COP",
+    "priceCop": 1480000000,
     "parking": 1,
     "amenities": [
       "jacuzzi",
@@ -97,7 +97,7 @@
       },
       {
         "label": "Precio por m² (lote)",
-        "value": "$1.333.333 COP"
+        "value": "$1.233.333 COP"
       }
     ],
     "legal": [
@@ -246,7 +246,7 @@
           "label": "Utilidad neta COP en 2025, con el operador administrando"
         },
         {
-          "value": "4,8%",
+          "value": "5,2%",
           "label": "Rentabilidad neta anual sobre el precio de venta, sin mover un dedo"
         }
       ],
@@ -272,7 +272,7 @@
     },
     "projection": {
       "title": "Esta puede ser tu próxima rentabilidad",
-      "lead": "El 4,8% de arriba es lo que rindió el negocio en 2025 con el operador administrando y cobrando su 15%, que es el gasto más grande de la operación. El dueño que asuma la administración —calendario, precios y atención al huésped— o contrate un cohost local no paga esa comisión: con esas mismas cifras de 2025, el año habría cerrado en 6,1% neto y de cada $100 facturados le habrían quedado $72. Esta es la estructura de costos completa, tal como se pagó:",
+      "lead": "El 5,2% de arriba es lo que rindió el negocio en 2025 con el operador administrando y cobrando su 15%, que es el gasto más grande de la operación. El dueño que asuma la administración —calendario, precios y atención al huésped— o contrate un cohost local no paga esa comisión: con esas mismas cifras de 2025, el año habría cerrado en 6,6% neto y de cada $100 facturados le habrían quedado $72. Esta es la estructura de costos completa, tal como se pagó:",
       "costs": [
         {
           "label": "Personal de aseo e insumos",
@@ -307,7 +307,7 @@
         "title": "Y todavía queda lote",
         "text": "1.200 m² de terreno con apenas 180 m² construidos: el 85% está libre. Una inversión adicional de $50 a $100 millones alcanza para ampliar las cabañas o levantar una cuarta, subiendo la capacidad instalada sin comprar un metro más de tierra. Sujeta a licencia de construcción ante la curaduría de Rionegro."
       },
-      "note": "Contra esa base corre tu propia curva de ocupación. El promedio de 2025 fue 41,5%, pero los dos últimos meses del año cerraron en 56,7% y 57,3%, y fueron los dos de mayor facturación: el calendario venía subiendo, no bajando. Sostener un 55% —un nivel que la propiedad ya alcanzó— y administrar uno mismo deja cerca de $133 millones al año, 8,3% neto sobre el precio de venta. Los estados financieros mes a mes están disponibles bajo solicitud para que hagas el número tú mismo."
+      "note": "Contra esa base corre tu propia curva de ocupación. El promedio de 2025 fue 41,5%, pero los dos últimos meses del año cerraron en 56,7% y 57,3%, y fueron los dos de mayor facturación: el calendario venía subiendo, no bajando. Sostener un 55% —un nivel que la propiedad ya alcanzó— y administrar uno mismo deja cerca de $133 millones al año, 9% neto sobre el precio de venta. Los estados financieros mes a mes están disponibles bajo solicitud para que hagas el número tú mismo."
     },
     "map": "Llanogrande, Rionegro, Antioquia",
     "cover": "assets/inmobiliaria/cabanas-llanogrande/luxe-z1.jpg",
