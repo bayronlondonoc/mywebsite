@@ -386,3 +386,29 @@ body.page-inmo {
   .inmo-card { animation: none; }
   .pd-gallery-slide img { transition: none; transform: none; }
 }
+
+/* -------------------------------------------------------------
+   Para propietarios (catálogo)
+   ------------------------------------------------------------- */
+.inmo-prop-head { max-width: 760px; }
+.inmo-prop-head h2 { max-width: 18ch; margin-top: 22px; }
+.inmo-prop-head h2 em { color: var(--arena); }
+.inmo-prop-head .lead { opacity: 0.84; max-width: 54ch; }
+.inmo-prop-pasos {
+  list-style: none; padding: 0; margin-top: clamp(48px, 6vw, 80px);
+  display: grid; grid-template-columns: 1fr; gap: 0;
+  border-top: 1px solid var(--line-dark);
+}
+@media (min-width: 860px) { .inmo-prop-pasos { grid-template-columns: repeat(3, 1fr); } }
+.inmo-prop-pasos li { padding: 34px 0; border-bottom: 1px solid var(--line-dark); }
+@media (min-width: 860px) {
+  .inmo-prop-pasos li { padding: 40px clamp(20px, 3vw, 40px); border-bottom: 0; }
+  .inmo-prop-pasos li:first-child { padding-left: 0; }
+  .inmo-prop-pasos li + li { border-left: 1px solid var(--line-dark); }
+}
+.inmo-prop-num { display: block; font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1; color: var(--arena); }
+.inmo-prop-pasos h3 { margin-top: 18px; font-size: clamp(22px, 2.2vw, 27px); }
+.inmo-prop-pasos p { margin-top: 10px; font-size: 15.5px; opacity: 0.78; max-width: 36ch; }
+.inmo-prop-cta { margin-top: clamp(44px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 22px 36px; }
+.inmo-prop-cta p { font-size: 15px; opacity: 0.78; }
+.inmo-prop-cta p a { color: var(--arena); border-bottom: 1px solid currentColor; }
