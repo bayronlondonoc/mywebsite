@@ -1,0 +1,152 @@
+/* =============================================================
+   RAÍCES — /raices
+   Portada con video, la bajada de Bogotá al mar con altímetro,
+   texto que se enciende y rutas que se abren.
+   Los colores rc-* y los botones están en styles.css.
+   La versión con movimiento solo se activa con html.rv-on (raices.js);
+   sin JS o con "reducir movimiento" queda una página normal.
+   ============================================================= */
+.page-raices { --rv-mar: #0F3F47; }
+.page-raices h1, .page-raices h2, .page-raices h3 { font-family: 'Passion One', sans-serif; font-weight: 700; text-wrap: balance; }
+.page-raices main p { font-family: 'Poppins', sans-serif; }
+
+body.page-raices.on-hero .nav:not(.is-solid):not(.menu-open) .nav-toggle span { background: var(--rc-arena); }
+
+/* --- Portada --- */
+.rv-hero { position: relative; background: var(--rc-bg); color: var(--rc-arena); }
+.rv-hero-sticky { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.rv-on .rv-hero { height: 150vh; height: 150svh; }
+.rv-on .rv-hero-sticky { position: sticky; top: 0; }
+.rv-hero-frame { position: absolute; inset: 0; overflow: hidden; background: #0d2a2f; will-change: clip-path; }
+.rv-hero-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,16,8,0.5) 0%, rgba(34,16,8,0.08) 34%, rgba(34,16,8,0.74) 100%); }
+.rv-hero-inner { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; padding-bottom: clamp(34px, 5vh, 60px); }
+.rv-logo { height: clamp(48px, 6vw, 76px); width: auto; display: block; margin-bottom: clamp(14px, 2vh, 24px); }
+.page-raices .rv-hero h1 { font-size: clamp(36px, min(13.2vw, 27vh), 212px); line-height: 0.86; letter-spacing: -0.005em; text-wrap: nowrap; }
+.rv-line { display: block; overflow: hidden; padding-top: 0.08em; }
+.rv-line + .rv-line { margin-top: -0.07em; }
+.rv-line > span { display: block; }
+html.js .rv-line > span { animation: rvRise 1.25s var(--ease-out) both 0.15s; }
+html.js .rv-line + .rv-line > span { animation-delay: 0.28s; }
+@keyframes rvRise { from { transform: translateY(125%); } }
+.rv-hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 20px clamp(24px, 4vw, 64px); margin-top: clamp(16px, 2.6vh, 30px); padding-top: clamp(16px, 2.4vh, 26px); border-top: 1px solid rgba(230,202,178,0.45); }
+.rv-hero-foot > p { font-weight: 400; }
+.rv-hero-foot > p:first-child { max-width: 40ch; }
+.rv-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.rv-clock { font-size: 14px; white-space: nowrap; }
+.rv-clock strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.rv-video-btn { position: absolute; right: clamp(20px, 5vw, 64px); top: 96px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(230,202,178,0.6); background: rgba(34,16,8,0.35); color: var(--rc-arena); cursor: pointer; display: grid; place-items: center; }
+.rv-video-btn[hidden] { display: none; }
+.rv-video-btn span { width: 11px; height: 13px; border: solid currentColor; border-width: 0 3px; }
+.rv-video-btn.is-paused span { width: 0; height: 0; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; margin-left: 3px; }
+
+/* --- La bajada --- */
+.rv-descent { background: #262B24; color: var(--rc-arena); }
+.rv-descent-head { padding-top: clamp(90px, 13vw, 180px); padding-bottom: clamp(30px, 5vw, 70px); }
+.page-raices .rv-descent-head h2 { font-size: clamp(46px, 9vw, 138px); line-height: 0.9; max-width: 11ch; }
+.rv-descent-head p { margin-top: 24px; font-size: clamp(17px, 1.5vw, 20px); max-width: 40ch; }
+.rv-scenes { list-style: none; margin: 0; padding: 0; }
+.rv-photo { margin: 0; overflow: hidden; }
+.rv-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv-note { padding-bottom: clamp(40px, 6vw, 80px); font-size: 13px; opacity: 0.75; }
+.page-raices .rv-scene h3 { line-height: 0.88; }
+
+/* sin movimiento: una parada debajo de la otra */
+html:not(.rv-on) .rv-meter { display: none; }
+html:not(.rv-on) .rv-scenes { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 28px; }
+html:not(.rv-on) .rv-photo { aspect-ratio: 4 / 3; border-radius: 14px; }
+html:not(.rv-on) .rv-scene h3 { font-size: 44px; margin: 6px 0 10px; }
+html:not(.rv-on) .rv-scene-alt { margin-top: 18px; }
+
+/* con movimiento */
+.rv-on .rv-descent { transition: background-color 0.9s linear; }
+.rv-on .rv-track { height: calc(100vh * 7); }
+.rv-on .rv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.rv-on .rv-scene { position: absolute; inset: 0; pointer-events: none; }
+.rv-on .rv-photo { position: absolute; top: 13vh; bottom: 11vh; left: 31vw; right: clamp(20px, 5vw, 64px); border-radius: 18px; will-change: clip-path; }
+.rv-on .rv-photo img { height: 116%; will-change: transform; }
+.rv-on .rv-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,12,8,0.5) 0%, rgba(20,12,8,0) 52%), linear-gradient(0deg, rgba(20,12,8,0.76) 0%, rgba(20,12,8,0) 48%); }
+.rv-on .rv-copy { position: absolute; left: clamp(20px, 5vw, 64px); right: clamp(40px, 8vw, 120px); bottom: 17vh; z-index: 2; }
+.rv-on .rv-scene-alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rv-on .rv-scene h3 { font-size: clamp(60px, min(11.5vw, 24vh), 190px); overflow: hidden; padding-top: 0.12em; }
+.rv-on .rv-scene h3 { white-space: nowrap; }
+.rv-on .rv-scene:last-child h3 { font-size: clamp(48px, min(9.4vw, 24vh), 160px); }
+.rv-on .rv-scene h3 span { display: block; will-change: transform; }
+.rv-on .rv-scene-text { margin: 14px 0 0 calc(31vw - clamp(20px, 5vw, 64px) + 28px); max-width: 40ch; font-size: clamp(16px, 1.25vw, 19px); font-weight: 400; text-shadow: 0 1px 14px rgba(20,12,8,0.55); }
+.rv-meter { position: absolute; z-index: 3; left: clamp(20px, 5vw, 64px); top: 13vh; width: 24vw; }
+.page-raices main .rv-meter-num { font-family: 'Passion One', sans-serif; font-size: clamp(54px, 6.4vw, 104px); line-height: 0.85; }
+.rv-meter-num span { display: inline-block; min-width: 3.2ch; }
+.rv-meter-unit { font-size: 14px; margin-top: 10px; }
+.rv-ruler { position: relative; height: 27vh; width: 92px; margin-top: 26px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.rv-ruler-tape { position: absolute; left: 0; top: 50%; width: 100%; will-change: transform; }
+.rv-ruler-tape span { position: absolute; left: 0; height: 1px; width: 18px; background: currentColor; opacity: 0.55; }
+.rv-ruler-tape span.is-major { width: 34px; opacity: 1; }
+.rv-ruler-tape span b { position: absolute; left: 44px; top: -0.75em; font: 400 12px/1.5 'Poppins', sans-serif; font-variant-numeric: tabular-nums; }
+.rv-ruler > i { position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: var(--rc-arena); }
+
+/* --- Texto que se enciende --- */
+.rv-say { padding: clamp(110px, 17vw, 240px) 0; background: var(--rc-bg); }
+.page-raices main .rv-say-text { font-family: 'Passion One', sans-serif; font-size: clamp(34px, 6.2vw, 94px); line-height: 1; color: var(--rc-tierra); max-width: 25ch; text-wrap: pretty; }
+.rv-say-text span { transition: opacity 0.35s linear; }
+.rv-on .rv-say-text span:not(.is-lit) { opacity: 0.16; }
+
+/* --- Rutas --- */
+.rv-routes-sec { padding: 0 0 clamp(90px, 12vw, 170px); background: var(--rc-bg); }
+.page-raices .rv-routes-sec h2 { max-width: none; font-size: clamp(42px, 6vw, 88px); line-height: 0.92; color: var(--rc-tierra); }
+.rv-routes { display: flex; gap: 12px; height: min(74vh, 660px); min-height: 480px; margin-top: clamp(32px, 4vw, 56px); }
+.rv-route { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 18px; color: var(--rc-arena); background: var(--rc-tierra); transition: flex-grow 0.8s var(--ease-out); }
+.rv-route.is-open { flex-grow: 2.7; }
+.rv-route > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.rv-route.is-open > img { transform: scale(1.04); }
+.rv-route::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(34,16,8,0.94) 0%, rgba(34,16,8,0.72) 38%, rgba(34,16,8,0) 80%); }
+.page-raices .rv-route h3 { position: absolute; z-index: 2; left: clamp(20px, 2vw, 32px); bottom: 26px; font-size: clamp(24px, 2.7vw, 42px); line-height: 0.9; transform-origin: left bottom; transition: transform 0.8s var(--ease-out); }
+.rv-route-body { position: absolute; z-index: 2; left: clamp(20px, 2vw, 32px); right: clamp(20px, 2vw, 32px); bottom: 14px; height: 172px; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; visibility: hidden; transition: opacity 0.25s linear, visibility 0s 0.25s; }
+.rv-route.is-open .rv-route-body { opacity: 1; visibility: visible; transition: opacity 0.5s linear 0.3s, visibility 0s; }
+.rv-route.is-open h3 { transform: translateY(-166px) scale(1.5); }
+.rv-route-body a { display: grid; grid-template-columns: 92px minmax(0, 1fr) 20px; gap: 14px; align-items: center; min-height: 78px; padding: 10px 0; border-top: 1px solid rgba(230,202,178,0.4); font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.45; }
+.rv-route-body strong { font-weight: 600; }
+.rv-route-body i { font-style: normal; transition: transform 0.4s var(--ease-out); }
+.rv-route-body a:hover i { transform: translate(4px, -4px); }
+.rv-routes-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; margin-top: 34px; color: var(--rc-ink); }
+.rv-routes-foot p { max-width: 52ch; }
+
+/* --- Cierre --- */
+.rv-end { background: var(--rc-atardecer); color: var(--rc-arena); padding: clamp(100px, 14vw, 200px) 0; }
+.page-raices .rv-end h2 { font-size: clamp(50px, 10vw, 156px); line-height: 0.88; max-width: 10ch; }
+.rv-end-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(34px, 4vw, 56px); }
+.btn-rv-arena { background: var(--rc-arena); color: var(--rc-tierra); border: 1px solid var(--rc-arena); border-radius: 999px; }
+.btn-rv-arena:hover { background: var(--rc-paper); border-color: var(--rc-paper); }
+.rv-end-social { margin-top: 30px; font-size: 15px; }
+.rv-end-social a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.page-raices :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* --- Pantallas pequeñas --- */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .rv-hero-foot { grid-template-columns: minmax(0, 1fr) auto; }
+  .rv-clock { display: none; }
+}
+@media (max-width: 900px) {
+  .rv-hero-foot { grid-template-columns: 1fr; gap: 16px; }
+  .rv-on .rv-track { height: calc(82vh * 7); }
+  .rv-on .rv-photo { top: calc(84px + 15vh); bottom: 0; left: 0; right: 0; border-radius: 0; }
+  .rv-on .rv-photo::after { background: linear-gradient(0deg, rgba(20,12,8,0.86) 0%, rgba(20,12,8,0.35) 36%, rgba(20,12,8,0) 62%); }
+  .rv-on .rv-copy { left: var(--gutter); right: var(--gutter); bottom: 7vh; }
+  .rv-on .rv-scene h3, .rv-on .rv-scene:last-child h3 { font-size: clamp(50px, 15.5vw, 110px); white-space: normal; }
+  .rv-on .rv-scene-text { margin-left: 0; min-height: 4.6em; }
+  .rv-meter { top: 84px; left: var(--gutter); right: var(--gutter); width: auto; display: flex; align-items: flex-end; gap: 14px; }
+  .page-raices main .rv-meter-num { font-size: clamp(50px, 9.2vh, 78px); }
+  .rv-meter-unit { margin: 0 0 4px; max-width: 9ch; line-height: 1.3; }
+  .rv-ruler { position: absolute; right: 0; bottom: 0; height: 14vh; width: 76px; margin: 0; }
+  .rv-routes { flex-direction: column; height: auto; min-height: 0; }
+  .rv-route, .rv-route.is-open { flex: none; height: 430px; }
+  .rv-route-body { opacity: 1; visibility: visible; }
+  .page-raices .rv-route h3, .page-raices .rv-route.is-open h3 { transform: translateY(-166px); font-size: 48px; }
+  .rv-route-body a { grid-template-columns: 74px minmax(0, 1fr) 16px; gap: 10px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .rv-hero-actions .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv-line > span { animation: none; }
+  .rv-route, .rv-route > img, .rv-route h3, .rv-route-body { transition: none; }
+}

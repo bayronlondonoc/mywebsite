@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 /*
- * INMOBILIARIA — genera las fichas inmobiliaria/<slug>.html a partir de
- * data/properties.json y sincroniza el catálogo en lib/inmobiliaria-catalogo.js.
+ * FICHA PRIVADA DE LAS CABAÑAS — escribe casa-de-los-curazaos.html a partir de
+ * data/properties.json y sincroniza los datos en lib/inmobiliaria-catalogo.js.
  *
  * Uso (desde la carpeta "Web personal"):
  *   export PATH="$HOME/.local/bin:$PATH"
  *   node tools/generate-property.js
  *
- * Node puro, sin dependencias. Antes de escribir nada revisa el catálogo
- * (campos, fotos, códigos, GPS, peso y términos privados). Si algo no
- * cuadra se detiene sin tocar ningún archivo. Después refresca la TRM de
- * respaldo, escribe las fichas, borra las que ya no están en el catálogo y
- * regenera sitemap.xml.
+ * La sección Inmobiliaria salió de la web el 23-dic-2026. Queda solo esta
+ * ficha, que Bayron comparte por enlace: no está en el menú, ni en el
+ * sitemap, y lleva noindex. Las otras 12 propiedades están guardadas en
+ * data/properties-archivadas.json.
+ *
+ * Node puro, sin dependencias. Antes de escribir revisa los datos (campos,
+ * fotos, códigos, GPS, peso y términos privados). Si algo no cuadra se
+ * detiene sin tocar ningún archivo.
  */
 const fs = require("fs");
 const path = require("path");
@@ -21,7 +24,9 @@ const ROOT = path.join(__dirname, "..");
 const DATA_PATH = path.join(ROOT, "data", "properties.json");
 const CODIGOS_PATH = path.join(ROOT, "data", "codigos.json");
 const CATALOGO_PATH = path.join(ROOT, "lib", "inmobiliaria-catalogo.js");
-const FICHAS_DIR = path.join(ROOT, "inmobiliaria");
+/* Dirección de cada ficha. Va aquí y no en los datos porque el nombre está en
+   la lista de términos privados: Bayron lo quiso solo en la dirección. */
+const RUTAS = { "cabanas-llanogrande": "casa-de-los-curazaos" };
 /* Lista privada de nombres de edificios, proyectos y direcciones. Vive en
    "nuevas propiedades/", que no sube a GitHub ni a Vercel. */
 const TERMINOS_PATH = path.join(ROOT, "nuevas propiedades", "terminos-privados.txt");
@@ -109,6 +114,7 @@ function validar(properties, codigos) {
     if (!p.slug || !/^[a-z0-9-]+$/.test(p.slug)) falta("slug vacío o con caracteres raros (solo a-z, 0-9 y guiones)");
     if (slugs[p.slug]) falta("slug repetido");
     slugs[p.slug] = true;
+    if (!RUTAS[p.slug]) falta("falta su dirección en RUTAS (tools/generate-property.js)");
     if (!OPERATIONS[p.operation]) falta('operation debe ser "venta", "arriendo" u "hotelera"');
     ["name", "location", "zone", "type", "summary", "price"].forEach(function (k) {
       if (!p[k] || typeof p[k] !== "string") falta("falta " + k);
@@ -234,8 +240,6 @@ function navHTML() {
 '    <a href="/fotografia">Fotografía</a>\n' +
 '    <a href="/ia">IA</a>\n' +
 '    <a href="/raices">Raíces</a>\n' +
-'    <a href="/raices-pm">Property Management</a>\n' +
-'    <a href="/inmobiliaria" aria-current="page">Inmobiliaria</a>\n' +
 '    <a href="/vereda">Vereda</a>\n' +
 '    <a href="/#contacto">Contacto</a>\n' +
 '    <a href="/portafolio" class="nav-cta nav-portafolio">Portafolio</a>\n' +
@@ -248,7 +252,7 @@ function footerHTML() {
 '    <p class="footer-brand">Bayron Londoño</p>\n' +
 '    <p class="footer-tagline"><em>La elegancia de servir en silencio.</em></p>\n' +
 '    <p class="footer-meta">\n' +
-'      <a href="/fotografia">Fotografía</a><span class="footer-sep">·</span><a href="/ia">IA</a><span class="footer-sep">·</span><a href="/raices">Raíces</a><span class="footer-sep">·</span><a href="/raices-pm">Property Management</a><span class="footer-sep">·</span><a href="/inmobiliaria">Inmobiliaria</a><span class="footer-sep">·</span><a href="/vereda">Vereda</a><span class="footer-sep">·</span><a href="/portafolio">Portafolio</a>\n' +
+'      <a href="/fotografia">Fotografía</a><span class="footer-sep">·</span><a href="/ia">IA</a><span class="footer-sep">·</span><a href="/raices">Raíces</a><span class="footer-sep">·</span><a href="/vereda">Vereda</a><span class="footer-sep">·</span><a href="/portafolio">Portafolio</a>\n' +
 '    </p>\n' +
 '    <p class="footer-meta">© <span data-year>2026</span> Bayron Londoño · Antioquia, Colombia</p>\n' +
 '  </div>\n' +
@@ -258,7 +262,7 @@ function footerHTML() {
 /* ---------- Ficha ---------- */
 function pageHTML(p) {
   const g = p.gallery;
-  const ficha = SITE + "/inmobiliaria/" + p.slug;
+  const ficha = SITE + "/" + RUTAS[p.slug];
   const msg = "Hola Bayron, me interesa " + p.name + (p.codigo ? " (código " + p.codigo + ")" : "") + ", que vi en tu web.";
   const k = function (t, extra) { return '<span class="pd-k"' + (extra || "") + '>' + t + '</span>'; };
   return '<!DOCTYPE html>\n' +
@@ -268,6 +272,7 @@ function pageHTML(p) {
 '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
 '  <title>' + esc(p.name) + ' — Bayron Londoño</title>\n' +
 '  <meta name="description" content="' + esc(p.summary) + '">\n' +
+'  <meta name="robots" content="noindex, nofollow">\n' +
 '  <link rel="canonical" href="' + ficha + '">\n' +
 '  <meta property="og:type" content="website">\n' +
 '  <meta property="og:url" content="' + ficha + '">\n' +
@@ -295,7 +300,6 @@ navHTML() + '\n' +
   : '    <img class="pd-hero-media" src="' + esc(url(p.cover)) + '" alt="' + esc(p.name) + '" fetchpriority="high">\n') +
 '    <div class="pd-hero-scrim"></div>\n' +
 '    <div class="wrap pd-hero-content">\n' +
-'      <a class="pd-back" href="/inmobiliaria">' + CHEVRON_L + ' Todas las propiedades</a><br>\n' +
 '      <span class="pd-badge">' + esc(OPERATIONS[p.operation]) + (p.codigo ? " · " + esc(p.codigo) : "") + '</span>\n' +
 '      <h1 class="pd-title">' + esc(p.name) + '</h1>\n' +
 '      <p class="pd-loc">' + esc(p.location) + '</p>\n' +
@@ -393,43 +397,6 @@ footerHTML() + '\n' +
 '</html>\n';
 }
 
-/* El catálogo (inmobiliaria.html) lo escribo a mano, pero pide los mismos
-   archivos: se le pone la misma versión de caché. */
-function versionarCatalogo() {
-  const f = path.join(ROOT, "inmobiliaria.html");
-  const html = fs.readFileSync(f, "utf8");
-  fs.writeFileSync(f, html.replace(/(\.(?:css|js))\?v=[0-9A-Za-z]+/g, "$1?v=" + CACHE_V), "utf8");
-}
-
-function borrarHuerfanas(properties) {
-  const vigentes = {};
-  properties.forEach(function (p) { vigentes[p.slug + ".html"] = true; });
-  return fs.readdirSync(FICHAS_DIR).filter(function (f) {
-    if (!/\.html$/.test(f) || vigentes[f]) return false;
-    fs.unlinkSync(path.join(FICHAS_DIR, f));
-    return true;
-  });
-}
-
-/* Páginas públicas de la web. Las privadas (propuestafotografia, branding,
-   demos) no van en el sitemap. */
-const STATIC_PAGES = [
-  ["/", "index.html", "1.0"], ["/fotografia", "fotografia.html", "0.8"], ["/ia", "ia.html", "0.8"],
-  ["/raices", "raices.html", "0.8"], ["/raices-pm", "raices-pm.html", "0.8"], ["/vereda", "vereda.html", "0.8"],
-  ["/portafolio", "portafolio.html", "0.8"], ["/inmobiliaria", "inmobiliaria.html", "0.9"], ["/creditos", "creditos.html", "0.3"]
-];
-function writeSitemap(properties) {
-  const urls = STATIC_PAGES.filter(function (s) { return fs.existsSync(path.join(ROOT, s[1])); })
-    .map(function (s) { return [s[0], s[2]]; })
-    .concat(properties.map(function (p) { return ["/inmobiliaria/" + p.slug, "0.7"]; }));
-  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(function (u) {
-      return "  <url>\n    <loc>" + SITE + (u[0] === "/" ? "/" : u[0]) + "</loc>\n    <priority>" + u[1] + "</priority>\n  </url>\n";
-    }).join("") + "</urlset>\n";
-  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml, "utf8");
-  return urls.length;
-}
-
 async function main() {
   const properties = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   const codigos = leerJSON(CODIGOS_PATH, {});
@@ -439,18 +406,12 @@ async function main() {
   syncCatalogo(properties);
   CACHE_V = cacheVersion();
 
-  if (!fs.existsSync(FICHAS_DIR)) fs.mkdirSync(FICHAS_DIR);
   properties.forEach(function (p) {
-    fs.writeFileSync(path.join(FICHAS_DIR, p.slug + ".html"), pageHTML(p), "utf8");
-    console.log("  ficha: /inmobiliaria/" + p.slug);
+    fs.writeFileSync(path.join(ROOT, RUTAS[p.slug] + ".html"), pageHTML(p), "utf8");
+    console.log("  ficha: /" + RUTAS[p.slug]);
   });
-  borrarHuerfanas(properties).forEach(function (f) {
-    console.log("  borrada: inmobiliaria/" + f + " (ya no está en el catálogo)");
-  });
-  versionarCatalogo();
-  const n = writeSitemap(properties);
 
-  console.log("\n" + properties.length + " fichas generadas. Catálogo sincronizado. sitemap.xml con " + n + " URLs.");
+  console.log("\n" + properties.length + " ficha generada.");
   console.log("Próximo código de arriendo libre: " + siguiente);
 }
 

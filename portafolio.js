@@ -198,41 +198,7 @@
     }, layout);
   }
 
-  /* --- 06 Inmobiliaria: foco de luz que sigue al cursor (o se pasea solo) --- */
-  function initSpot() {
-    var spot = $("[data-po-spot]");
-    if (!spot) return;
-    var hovering = false, t0 = performance.now(), raf = 0;
-    var set = function (x, y) { spot.style.setProperty("--x", x + "%"); spot.style.setProperty("--y", y + "%"); };
-    if (finePointer) {
-      spot.addEventListener("mousemove", function (e) {
-        var r = spot.getBoundingClientRect();
-        hovering = true;
-        set(((e.clientX - r.left) / r.width * 100).toFixed(1), ((e.clientY - r.top) / r.height * 100).toFixed(1));
-      });
-      spot.addEventListener("mouseleave", function () { hovering = false; t0 = performance.now(); });
-    }
-    if (reduced) { set(50, 40); return; }
-    var visible = false;
-    if (typeof IntersectionObserver !== "undefined") {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible && !raf) loop();
-      }).observe(spot);
-    } else { visible = true; }
-    function loop() {
-      raf = 0;
-      if (!visible) return;
-      if (!hovering) {
-        var t = (performance.now() - t0) / 1000;
-        set((50 + 30 * Math.sin(t * 0.45)).toFixed(1), (42 + 18 * Math.sin(t * 0.7)).toFixed(1));
-      }
-      raf = requestAnimationFrame(loop);
-    }
-    loop();
-  }
-
-  /* --- 07 Sistemas: pestañas que cambian solas --- */
+  /* --- 06 Sistemas: pestañas que cambian solas --- */
   function initSys() {
     var box = $("[data-po-sys]");
     if (!box) return;
@@ -269,7 +235,7 @@
     schedule();
   }
 
-  /* --- 08 Moda: la tarjeta y el celular se acercan al cursor --- */
+  /* --- 07 Moda: la tarjeta y el celular se acercan al cursor --- */
   function initMag() {
     var mag = $("[data-po-mag]");
     if (!mag || !finePointer || reduced) return;
@@ -287,7 +253,7 @@
     sec.addEventListener("mouseleave", function () { layers.forEach(function (l) { l.style.transform = ""; }); });
   }
 
-  /* --- 09 Detalles: voltear la carta --- */
+  /* --- 08 Detalles: voltear la carta --- */
   function initFlip() {
     $$("[data-po-flip]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -303,7 +269,6 @@
     safe(initTilt, "tilt");
     safe(initStack, "stack");
     safe(initExpand, "expand");
-    safe(initSpot, "spot");
     safe(initSys, "sys");
     safe(initMag, "mag");
     safe(initFlip, "flip");

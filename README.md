@@ -15,6 +15,7 @@ creditos.html     atribución de imágenes provisionales (Creative Commons)
 branding/         manual de marca interno — solo por URL directa, no indexado
 styles.css        estilos (design system de marca)
 main.js           interacciones (reveals, nav, parallax)
+raices.html       página de Raíces, con sus propios raices.css y raices.js
 lib/manifest.js   datos de contacto y marca (editar aquí WhatsApp/Instagram)
 assets/img/       imágenes
 vercel.json       cache y cabeceras para Vercel
@@ -30,31 +31,22 @@ Vercel, conectado a este repositorio. Cada push a `main` publica automáticament
 - WhatsApp único: +57 304 523 3103 (`contact.whatsapp` en `lib/manifest.js`).
 - Al cambiar CSS o JS, actualizar el `?v=YYYYMMDD` en los HTML.
 
-## Inmobiliaria (/inmobiliaria)
+## Ficha privada (/casa-de-los-curazaos)
 
-Catálogo de propiedades en venta, arriendo y operación hotelera, con buscador
-y una ficha por propiedad en `/inmobiliaria/<slug>`.
-
-```
-inmobiliaria.html              catálogo y buscador (se edita a mano)
-inmobiliaria/<slug>.html       fichas — las escribe el generador, no se editan
-inmobiliaria.css / .js         estilos y lógica (tarjetas, filtros, galería)
-lib/inmobiliaria-catalogo.js   comodidades, operaciones, TRM y el bloque generado
-data/properties.json           los datos de cada propiedad (fuente de verdad)
-data/codigos.json              códigos de arriendo usados (CA-101…), no se reciclan
-assets/inmobiliaria/<slug>/    fotos web de cada propiedad
-nuevas propiedades/            originales y LEEME — no se publica
-tools/                         generador, servidor local y herramientas de fotos
-```
-
-Para agregar o cambiar una propiedad: editar `data/properties.json`, poner las
-fotos en `assets/inmobiliaria/<slug>/` y correr:
+La sección Inmobiliaria y la página de Property Management salieron de la web el
+23-dic-2026. Queda solo la ficha de venta de las cabañas, que se comparte por
+enlace: no está en el menú ni en el sitemap y lleva `noindex`.
 
 ```
-export PATH="$HOME/.local/bin:$PATH"
-node tools/generate-property.js
+casa-de-los-curazaos.html            la escribe el generador, no se edita a mano
+inmobiliaria.css / .js               estilos y lógica de la ficha
+lib/inmobiliaria-catalogo.js         bloque de datos generado
+data/properties.json                 los datos de la ficha (fuente de verdad)
+data/properties-archivadas.json      las otras 12 propiedades, guardadas
+assets/inmobiliaria/<slug>/          fotos (solo se publican las de las cabañas)
 ```
 
-Revisa campos, fotos (GPS y peso), códigos y términos privados; regenera las
-fichas, el catálogo y `sitemap.xml`. Para verla en local: `node tools/servidor.js`.
-El paso a paso completo está en `nuevas propiedades/LEEME.txt`.
+Para cambiar un dato: editar `data/properties.json` y correr
+`node tools/generate-property.js`. Las páginas quitadas siguen en el historial de
+git, antes del commit que las sacó. Las direcciones viejas redirigen desde
+`vercel.json`.

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /*
  * Servidor local para revisar la web antes de publicar. Imita a Vercel con
- * cleanUrls: /inmobiliaria sirve inmobiliaria.html y /inmobiliaria/<slug>
- * sirve inmobiliaria/<slug>.html.
+ * cleanUrls: /raices sirve raices.html. No aplica las redirecciones de vercel.json.
  *
  *   node tools/servidor.js        → http://localhost:4321
  */

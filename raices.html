@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raíces — Turismo con alma y operación hotelera · Bayron Londoño</title>
-  <meta name="description" content="Raíces: agencia de viajes por Colombia con alma local y property management de hoteles boutique. Quien diseña el viaje, opera el hospedaje.">
+  <title>Raíces — Viajes por Colombia con alma local · Bayron Londoño</title>
+  <meta name="description" content="Raíces, mayorista de turismo en Medellín: viajes por Colombia con alma local, de los 2.640 metros de Bogotá hasta el mar. Rutas por Medellín, Bogotá y Cartagena.">
   <link rel="canonical" href="https://bayronlondono.com/raices">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bayronlondono.com/raices">
+  <meta property="og:title" content="Raíces — Más allá del horizonte">
+  <meta property="og:description" content="Viajes por Colombia con alma local, de los 2.640 metros de Bogotá hasta el mar.">
+  <meta property="og:image" content="https://bayronlondono.com/assets/img/rc-guatape-v2.webp">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" as="image" href="assets/img/rc-cocora.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/raices/hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="styles.css?v=20261223">
+  <link rel="stylesheet" href="raices.css?v=20261223">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page-raices on-hero">
-<a class="skip-link" href="#viajes">Saltar al contenido</a>
+<a class="skip-link" href="#bajada">Saltar al contenido</a>
 
 <header class="nav" data-nav>
   <a class="nav-brand" href="index.html">Bayron Londoño</a>
@@ -26,8 +32,6 @@
     <a href="fotografia.html">Fotografía</a>
     <a href="ia.html">IA</a>
     <a href="raices.html">Raíces</a>
-    <a href="raices-pm.html">Property Management</a>
-    <a href="inmobiliaria.html">Inmobiliaria</a>
     <a href="vereda.html">Vereda</a>
     <a href="index.html#contacto">Contacto</a>
     <a href="portafolio.html" class="nav-cta nav-portafolio">Portafolio</a>
@@ -35,77 +39,162 @@
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="rc-hero">
-    <div class="rc-hero-media" aria-hidden="true"><img src="assets/img/rc-cocora.webp" alt="" fetchpriority="high"></div>
-    <div class="rc-hero-scrim" aria-hidden="true"></div>
-    <div class="wrap rc-hero-inner">
-      <img class="rc-hero-logo reveal" src="assets/logo-raices-mark-blanco.png" alt="Raíces" width="215" height="260" fetchpriority="high" decoding="async">
-      <p class="rc-kicker reveal">Raíces · Mayorista de turismo · Colombia</p>
-      <h1 class="reveal">Más allá del <em>horizonte</em>.</h1>
-      <p class="reveal">Diseñamos experiencias de viaje por Colombia con alma local, y operamos los hospedajes que las hacen memorables. Dos caminos, una misma raíz: servir.</p>
-      <div class="rc-hero-actions reveal">
-        <a class="btn btn-atardecer" href="#viajes">Explorar viajes</a>
-        <a class="btn btn-rc-ghost" href="#operacion">Property Management</a>
+  <!-- PORTADA: el video se recoge en un marco al bajar -->
+  <section class="rv-hero" data-rv-hero>
+    <div class="rv-hero-sticky">
+      <div class="rv-hero-frame" data-rv-frame>
+        <video data-rv-video muted loop playsinline preload="metadata" poster="assets/img/raices/hero.webp" aria-hidden="true" tabindex="-1">
+          <source src="assets/video/raices-colombia.mp4" type="video/mp4">
+        </video>
+        <div class="rv-hero-shade" aria-hidden="true"></div>
       </div>
-    </div>
-    <div class="rc-badge reveal" aria-hidden="true"><div class="t">24°</div><div class="p">Medellín · Colombia</div></div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="rc-marquee" aria-hidden="true">
-    <div class="rc-marquee-track">
-      <span>Medellín <b class="star">✦</b> Guatapé <b class="star">✦</b> Eje Cafetero <b class="star">✦</b> Cartagena <b class="star">✦</b> Jardín <b class="star">✦</b> Valle de Cocora <b class="star">✦</b> Tayrona <b class="star">✦</b></span>
-      <span>Medellín <b class="star">✦</b> Guatapé <b class="star">✦</b> Eje Cafetero <b class="star">✦</b> Cartagena <b class="star">✦</b> Jardín <b class="star">✦</b> Valle de Cocora <b class="star">✦</b> Tayrona <b class="star">✦</b></span>
-    </div>
-  </div>
-
-  <!-- VIAJES -->
-  <section class="rc-section" id="viajes">
-    <div class="wrap">
-      <p class="rc-eyebrow reveal">01 · Agencia de viajes</p>
-      <h2 class="reveal">No vendemos paquetes.<br>Creamos viajes.</h2>
-      <p class="rc-lead reveal">Rutas pensadas al detalle por quien conoce cada lugar de primera mano. Cultura, naturaleza y gastronomía de la Colombia real — lejos del cliché, cerca de la esencia.</p>
-      <div class="rc-mosaic">
-        <figure class="rc-cell rc-m-6 curtain reveal"><img class="curtain-img" src="assets/img/rc-guatape.webp" alt="Guatapé y la Piedra del Peñol" loading="lazy" decoding="async"><figcaption>Guatapé</figcaption></figure>
-        <figure class="rc-cell rc-m-3 curtain reveal"><img class="curtain-img" src="assets/img/rc-palmas.webp" alt="Valle de Cocora" loading="lazy" decoding="async"><figcaption>Cocora</figcaption></figure>
-        <figure class="rc-cell rc-m-3 curtain reveal"><img class="curtain-img" src="assets/img/rc-cartagena.webp" alt="Islas del Rosario, Cartagena" loading="lazy" decoding="async"><figcaption>Cartagena</figcaption></figure>
-        <figure class="rc-cell rc-m-4 curtain reveal"><img class="curtain-img" src="assets/img/rc-jardin.webp" alt="Jardín, Antioquia" loading="lazy" decoding="async"><figcaption>Jardín</figcaption></figure>
-        <figure class="rc-cell rc-m-4 curtain reveal"><img class="curtain-img" src="assets/img/rc-salento.webp" alt="Salento, Eje Cafetero" loading="lazy" decoding="async"><figcaption>Salento</figcaption></figure>
-        <figure class="rc-cell rc-m-4 curtain reveal"><img class="curtain-img" src="assets/img/rc-tayrona.webp" alt="Parque Tayrona" loading="lazy" decoding="async"><figcaption>Tayrona</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEASER PROPERTY MANAGEMENT (línea hermana) -->
-  <section class="rc-section rc-section--tierra" id="operacion">
-    <div class="wrap">
-      <div class="rc-split">
-        <img class="reveal" src="assets/img/pm-tuirak.webp" alt="Propiedad boutique operada por Raíces" loading="lazy" decoding="async">
-        <div class="reveal">
-          <p class="rc-eyebrow">La otra raíz</p>
-          <h2>¿Tienes una propiedad?</h2>
-          <p class="rc-tesis" style="margin-top:18px">Quien diseña el viaje, opera el hospedaje.</p>
-          <p class="rc-lead" style="margin-top:18px">También operamos hoteles boutique, cabañas y propiedades con alma. Somos Superhost, con el mismo estándar de detalle.</p>
-          <p style="margin-top:30px"><a class="btn btn-rc-ghost" href="raices-pm.html">Conocer Property Management</a></p>
+      <div class="wrap wrap-wide rv-hero-inner" data-rv-hero-copy>
+        <img class="rv-logo" src="assets/logo-raices-mark-blanco.png" alt="Raíces" width="215" height="260" decoding="async">
+        <h1 aria-label="Más allá del horizonte"><span class="rv-line" aria-hidden="true"><span>Más allá</span></span><span class="rv-line" aria-hidden="true"><span>del horizonte</span></span></h1>
+        <div class="rv-hero-foot">
+          <p>Viajes por Colombia con alma local, diseñados por quien ya recorrió cada lugar.</p>
+          <div class="rv-hero-actions">
+            <a class="btn btn-atardecer" href="#bajada">Empezar el viaje</a>
+            <a class="btn btn-rc-ghost" href="#rutas">Ver las rutas</a>
+          </div>
+          <p class="rv-clock" data-rv-clock hidden>En Medellín son las <strong data-rv-time></strong></p>
         </div>
       </div>
+      <button class="rv-video-btn" type="button" data-rv-toggle aria-label="Pausar el video" hidden><span aria-hidden="true"></span></button>
     </div>
   </section>
 
-  <section class="page-cta">
-    <div class="wrap wrap-narrow">
-      <h2 class="reveal" style="color:var(--rc-tierra)">¿A dónde te llama<br><em>el origen?</em></h2>
-      <div class="cta-actions reveal">
-        <a class="btn btn-atardecer" data-whatsapp data-wa-msg="Hola Bayron, quiero viajar con Raíces. Cuéntame sobre las experiencias." href="#" hidden>Diseñar mi viaje por WhatsApp</a>
-        <a class="btn btn-dark btn-pill" href="index.html#contacto">Ver contacto</a>
+  <div class="rc-marquee" aria-hidden="true"><div class="rc-marquee-track"><span>Bogotá <b class="star">✦</b> Valle de Cocora <b class="star">✦</b> Guatapé <b class="star">✦</b> Salento <b class="star">✦</b> Jardín <b class="star">✦</b> Medellín <b class="star">✦</b> Cartagena <b class="star">✦</b> Tayrona <b class="star">✦</b> Islas del Rosario <b class="star">✦</b></span><span>Bogotá <b class="star">✦</b> Valle de Cocora <b class="star">✦</b> Guatapé <b class="star">✦</b> Salento <b class="star">✦</b> Jardín <b class="star">✦</b> Medellín <b class="star">✦</b> Cartagena <b class="star">✦</b> Tayrona <b class="star">✦</b> Islas del Rosario <b class="star">✦</b></span></div></div>
+
+  <!-- LA BAJADA: de Bogotá al mar, con altímetro -->
+  <section class="rv-descent" id="bajada" data-rv-descent>
+    <div class="wrap wrap-wide rv-descent-head">
+      <h2 class="reveal">Colombia se recorre bajando.</h2>
+      <p class="reveal">De los 2.640 metros de Bogotá hasta el mar, en siete paradas.</p>
+    </div>
+    <div class="rv-track" data-rv-track>
+      <div class="rv-stage" data-rv-stage>
+        <div class="rv-meter" data-rv-meter aria-hidden="true">
+          <p class="rv-meter-num"><span data-rv-num>2.640</span></p>
+          <p class="rv-meter-unit">metros sobre el mar</p>
+          <div class="rv-ruler"><div class="rv-ruler-tape" data-rv-tape></div><i></i></div>
+        </div>
+        <ul class="rv-scenes">
+        <li class="rv-scene" data-scene data-alt="2640">
+          <figure class="rv-photo"><img src="assets/img/raices/bogota.webp" alt="Santuario de Monserrate entre las montañas de Bogotá" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">2.640 m s. n. m.</p>
+            <h3><span>Bogotá</span></h3>
+            <p class="rv-scene-text">La Candelaria, el Museo del Oro y Monserrate mirando la ciudad desde arriba.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="2400">
+          <figure class="rv-photo"><img src="assets/img/raices/cocora.webp" alt="Palmas de cera en el Valle de Cocora, Quindío" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">2.400 m s. n. m.</p>
+            <h3><span>Valle de Cocora</span></h3>
+            <p class="rv-scene-text">Palmas de cera que suben hasta los 60 metros y se pierden en la niebla.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="1925">
+          <figure class="rv-photo"><img src="assets/img/raices/guatape.webp" alt="La Piedra del Peñol y el embalse de Guatapé" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">1.925 m s. n. m.</p>
+            <h3><span>Guatapé</span></h3>
+            <p class="rv-scene-text">La Piedra, el embalse y un pueblo pintado hasta los zócalos.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="1750">
+          <figure class="rv-photo"><img src="assets/img/raices/jardin.webp" alt="El pueblo de Jardín, Antioquia, entre montañas" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">1.750 m s. n. m.</p>
+            <h3><span>Jardín</span></h3>
+            <p class="rv-scene-text">Montaña verde, plaza de colores y un café que se toma sin afán.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="1495">
+          <figure class="rv-photo"><img src="assets/img/raices/medellin.webp" alt="Escaleras de la Comuna 13 de Medellín" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">1.495 m s. n. m.</p>
+            <h3><span>Medellín</span></h3>
+            <p class="rv-scene-text">La Comuna 13 y sus escaleras, contadas por la gente del barrio.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="2">
+          <figure class="rv-photo"><img src="assets/img/raices/cartagena.webp" alt="Centro histórico de Cartagena al atardecer" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">2 m s. n. m.</p>
+            <h3><span>Cartagena</span></h3>
+            <p class="rv-scene-text">Murallas, balcones y la última luz de la tarde sobre el centro histórico.</p>
+          </div>
+        </li>
+        <li class="rv-scene" data-scene data-alt="0">
+          <figure class="rv-photo"><img src="assets/img/raices/islas.webp" alt="Lanchas en el agua clara de las Islas del Rosario" loading="lazy" decoding="async"></figure>
+          <div class="rv-copy">
+            <p class="rv-scene-alt">0 m s. n. m.</p>
+            <h3><span>Islas del Rosario</span></h3>
+            <p class="rv-scene-text">Agua clara y lanchas de colores. Aquí termina la bajada.</p>
+          </div>
+        </li>
+        </ul>
       </div>
-      <div class="oficial reveal">
-        <p class="oficial-k">Página oficial de la agencia</p>
-        <p class="oficial-url">raices.travel</p>
-        <a class="btn btn-dark btn-pill" href="https://raices.travel" target="_blank" rel="noopener">Ir al sitio de Raíces →</a>
-        <p class="oficial-social"><a data-instagram="raices" href="#" hidden>Instagram · @raicesmayoristadeturismo</a></p>
+    </div>
+    <p class="wrap wrap-wide rv-note">Altitudes aproximadas.</p>
+  </section>
+
+  <!-- CÓMO VIAJAMOS: el texto se enciende al bajar -->
+  <section class="rv-say" data-rv-say>
+    <div class="wrap wrap-wide">
+      <p class="rv-say-text" data-rv-words>No vendemos paquetes: creamos viajes. Cada ruta nace de recorrer nosotros mismos el destino, dormir en los hoteles que recomendamos y elegir guías que aman su tierra.</p>
+    </div>
+  </section>
+
+  <!-- RUTAS -->
+  <section class="rv-routes-sec" id="rutas">
+    <div class="wrap wrap-wide">
+      <h2 class="reveal">¿Para dónde arrancamos?</h2>
+      <div class="rv-routes reveal">
+        <article class="rv-route is-open" data-route>
+          <img src="assets/img/raices/ruta-medellin.webp" alt="Metrocable de Medellín entre la montaña" loading="lazy" decoding="async">
+          <h3>Medellín</h3>
+          <div class="rv-route-body">
+            <a href="https://www.raices.travel/experiencias/medellin-clasico-3-noches" target="_blank" rel="noopener"><strong>3 noches</strong><span>Guatapé en barco, City Tour y Comuna 13.</span><i aria-hidden="true">↗</i></a>
+            <a href="https://www.raices.travel/experiencias/medellin-clasico-4-noches" target="_blank" rel="noopener"><strong>4 noches</strong><span>Lo anterior, más Jardín y una noche de Chiva Rumbera.</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </article>
+        <article class="rv-route" data-route>
+          <img src="assets/img/raices/ruta-bogota.webp" alt="Plaza de Bolívar de Bogotá" loading="lazy" decoding="async">
+          <h3>Bogotá</h3>
+          <div class="rv-route-body">
+            <a href="https://www.raices.travel/experiencias/bogota-clasico-3-noches" target="_blank" rel="noopener"><strong>3 noches</strong><span>La Candelaria, Museo del Oro, Monserrate y la Catedral de Sal.</span><i aria-hidden="true">↗</i></a>
+            <a href="https://www.raices.travel/experiencias/bogota-clasico-4-noches" target="_blank" rel="noopener"><strong>4 noches</strong><span>Lo anterior, más un día libre para caminarla a tu ritmo.</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </article>
+        <article class="rv-route" data-route>
+          <img src="assets/img/raices/ruta-cartagena.webp" alt="Calle del centro histórico de Cartagena" loading="lazy" decoding="async">
+          <h3>Cartagena</h3>
+          <div class="rv-route-body">
+            <a href="https://www.raices.travel/experiencias/cartagena-clasica-3-noches" target="_blank" rel="noopener"><strong>3 noches</strong><span>Murallas, Castillo de San Felipe y un día en las Islas del Rosario.</span><i aria-hidden="true">↗</i></a>
+            <a href="https://www.raices.travel/experiencias/cartagena-clasica-4-noches" target="_blank" rel="noopener"><strong>4 noches</strong><span>Lo anterior, más el Tour Noche Blanca.</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </article>
       </div>
+      <div class="rv-routes-foot reveal">
+        <p>¿Santa Marta, el Eje Cafetero, San Andrés, el Amazonas? Esa ruta te la diseñamos a la medida.</p>
+        <a class="btn btn-dark btn-pill" href="https://www.raices.travel/experiencias" target="_blank" rel="noopener">Itinerarios y precios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="rv-end">
+    <div class="wrap wrap-wide">
+      <h2 class="reveal">¿A dónde te llama el origen?</h2>
+      <div class="rv-end-actions reveal">
+        <a class="btn btn-rv-arena" data-whatsapp data-wa-msg="Hola Bayron, quiero viajar con Raíces. Cuéntame sobre las experiencias." href="#" hidden>Planear por WhatsApp</a>
+        <a class="btn btn-rc-ghost" href="https://www.raices.travel" target="_blank" rel="noopener">Ir a raices.travel</a>
+      </div>
+      <p class="rv-end-social reveal"><a data-instagram="raices" href="#" hidden>Instagram · @raicesmayoristadeturismo</a></p>
     </div>
   </section>
 </main>
@@ -115,7 +204,7 @@
     <p class="footer-brand">Bayron Londoño</p>
     <p class="footer-tagline"><em>La elegancia de servir en silencio.</em></p>
     <p class="footer-meta">
-      <a href="fotografia.html">Fotografía</a><span class="footer-sep">·</span><a href="ia.html">IA</a><span class="footer-sep">·</span><a href="raices.html">Raíces</a><span class="footer-sep">·</span><a href="raices-pm.html">Property Management</a><span class="footer-sep">·</span><a href="inmobiliaria.html">Inmobiliaria</a><span class="footer-sep">·</span><a href="vereda.html">Vereda</a><span class="footer-sep">·</span><a href="portafolio.html">Portafolio</a>
+      <a href="fotografia.html">Fotografía</a><span class="footer-sep">·</span><a href="ia.html">IA</a><span class="footer-sep">·</span><a href="raices.html">Raíces</a><span class="footer-sep">·</span><a href="vereda.html">Vereda</a><span class="footer-sep">·</span><a href="portafolio.html">Portafolio</a>
     </p>
     <p class="footer-meta">
       © <span data-year>2026</span> Bayron Londoño · Antioquia, Colombia
@@ -125,11 +214,8 @@
   </div>
 </footer>
 
-<div class="view-pill" data-view-pill aria-hidden="true">Ver</div>
-
-<script defer src="lib/gsap.min.js"></script>
-<script defer src="lib/ScrollTrigger.min.js"></script>
 <script defer src="lib/manifest.js?v=20260804"></script>
-<script defer src="main.js?v=20261222"></script>
+<script defer src="main.js?v=20261223"></script>
+<script defer src="raices.js?v=20261223"></script>
 </body>
 </html>

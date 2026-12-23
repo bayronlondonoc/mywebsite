@@ -3,3 +3,6 @@ nuevas propiedades/
 tools/
 data/
 README.md
+# Fotos de las propiedades que salieron de la web (se guardan, no se publican).
+assets/inmobiliaria/*
+!assets/inmobiliaria/cabanas-llanogrande
