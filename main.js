@@ -41,6 +41,26 @@
     });
   }
 
+  /* --- Menú: cada enlace lleva su texto dos veces para que "ruede" al pasar el mouse (ver .nav-roll en styles.css) --- */
+  function initNavRoll() {
+    $$("[data-nav-links] a").forEach(function (a) {
+      var text = a.textContent.trim();
+      if (a.dataset.roll || !text || a.children.length) return;
+      a.dataset.roll = "1";
+      var roll = document.createElement("span");
+      roll.className = "nav-roll";
+      for (var i = 0; i < 2; i++) {
+        var label = document.createElement("span");
+        label.className = "nav-roll-label";
+        label.textContent = text;
+        if (i) label.setAttribute("aria-hidden", "true");
+        roll.appendChild(label);
+      }
+      a.textContent = "";
+      a.appendChild(roll);
+    });
+  }
+
   /* --- Scroll suave en anclas con offset del nav --- */
   function initSmoothAnchors() {
     document.addEventListener("click", function (e) {
@@ -269,6 +289,7 @@
       try { gsap.registerPlugin(ScrollTrigger); } catch (_) {}
     }
     safe(initNav, "initNav");
+    safe(initNavRoll, "initNavRoll");
     safe(initSmoothAnchors, "initSmoothAnchors");
     safe(initReveals, "initReveals");
     safe(initHeroParallax, "initHeroParallax");

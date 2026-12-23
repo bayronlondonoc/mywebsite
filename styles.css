@@ -178,13 +178,21 @@ h3 { font-size: clamp(22px, 2.6vw, 30px); }
   font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 400;
 }
 .nav-links a { position: relative; padding: 4px 0; opacity: 0.82; color: var(--ink); transition: opacity var(--slow) var(--ease-out); }
-.nav-links a::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
-  background: var(--arena); transform: scaleX(0); transform-origin: left center;
-  transition: transform 0.6s var(--ease-out);
-}
 .nav-links a:hover { opacity: 1; }
-.nav-links a:hover::after { transform: scaleX(1); }
+/* Al pasar el mouse, la palabra sube y entra una copia igual desde abajo (efecto tomado de koesia.it).
+   main.js pone el texto dos veces dentro de .nav-roll; el margen deja el alto igual al de antes (1.7em). */
+.nav-roll {
+  --roll-gap: 0.15em;
+  display: inline-flex; flex-direction: column; gap: var(--roll-gap);
+  height: 1.25em; line-height: 1.25; margin: 0.225em 0;
+  overflow: hidden; vertical-align: top;
+}
+.nav-roll-label { display: block; flex-shrink: 0; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.nav-links a:focus-visible .nav-roll-label { transform: translateY(calc(-100% - var(--roll-gap))); }
+@media (hover: hover) {
+  .nav-links a:hover .nav-roll-label { transform: translateY(calc(-100% - var(--roll-gap))); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-roll-label { transition: none; } }
 .nav-cta { color: var(--arena) !important; }
 /* Portafolio: el botón más destacado del menú (relleno, con el color de cada página) */
 .nav-links a { white-space: nowrap; }
@@ -193,7 +201,6 @@ h3 { font-size: clamp(22px, 2.6vw, 30px); }
   background: var(--arena); border: 1px solid var(--arena); color: var(--tinta) !important;
   transition: filter 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
-.nav-links a.nav-portafolio::after { display: none; }
 .nav-links a.nav-portafolio:hover { filter: brightness(1.1); transform: translateY(-1px); }
 body.page-ia .nav-links a.nav-portafolio { background: var(--ia-cyan); border-color: var(--ia-cyan); color: var(--ia-bg) !important; }
 body.page-raices .nav-links a.nav-portafolio { background: var(--rc-atardecer); border-color: var(--rc-atardecer); color: var(--rc-arena) !important; }
@@ -456,7 +463,6 @@ html.js .museo-hero .rule:not(.is-visible) { transform: scaleX(0); }
    ------------------------------------------------------------- */
 body.page-ia { background: var(--ia-bg); color: var(--ia-ink); --ink: var(--ia-ink); --line-dark: var(--ia-line); }
 body.page-ia .nav-brand, body.page-ia .nav-links a { color: var(--ia-ink); }
-body.page-ia .nav-links a::after { background: var(--ia-cyan); }
 body.page-ia .nav-cta { color: var(--ia-cyan) !important; }
 body.page-ia .nav.is-solid { background: rgba(11,13,16,0.9); border-bottom-color: var(--ia-line); }
 .ia-hero { position: relative; padding: clamp(160px, 22vw, 260px) 0 clamp(70px, 10vw, 130px); overflow: hidden; }
@@ -529,7 +535,6 @@ body.page-raices { font-weight: 300; }
 body.page-raices h1, body.page-raices h2, body.page-raices h3 { text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.96; }
 body.page-raices .nav-brand { font-family: 'Passion One', sans-serif; letter-spacing: 0.12em; color: var(--rc-tierra); }
 body.page-raices .nav-links a { color: var(--rc-ink); }
-body.page-raices .nav-links a::after { background: var(--rc-atardecer); }
 body.page-raices .nav-cta { color: var(--rc-atardecer) !important; }
 body.page-raices .nav.is-solid { background: rgba(247,240,228,0.92); border-bottom-color: var(--line-dark); }
 body.page-raices.on-hero .nav:not(.is-solid) .nav-brand,
@@ -603,7 +608,6 @@ body.page-vereda {
 }
 body.page-vereda .nav-brand { color: var(--vr-palma); }
 body.page-vereda .nav-links a { color: var(--vr-tinta); }
-body.page-vereda .nav-links a::after { background: var(--vr-panela); }
 body.page-vereda .nav-cta { color: var(--vr-tierra) !important; }
 body.page-vereda .nav.is-solid { background: rgba(250,247,241,0.92); border-bottom-color: var(--line-dark); }
 
