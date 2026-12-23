@@ -1,10 +1,10 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/inmobiliaria/cabanas-llanogrande", "destination": "/casa-los-curazaos", "permanent": false },
-    { "source": "/casadeloscurazaos", "destination": "/casa-los-curazaos", "permanent": false },
-    { "source": "/casa-de-los-curazaos", "destination": "/casa-los-curazaos", "permanent": false },
-    { "source": "/curazaos", "destination": "/casa-los-curazaos", "permanent": false },
+    { "source": "/inmobiliaria/cabanas-llanogrande", "destination": "/casa-los-curazaos", "permanent": true },
+    { "source": "/casadeloscurazaos", "destination": "/casa-los-curazaos", "permanent": true },
+    { "source": "/casa-de-los-curazaos", "destination": "/casa-los-curazaos", "permanent": true },
+    { "source": "/curazaos", "destination": "/casa-los-curazaos", "permanent": true },
     { "source": "/inmobiliaria", "destination": "/", "permanent": false },
     { "source": "/inmobiliaria/:ficha", "destination": "/", "permanent": false },
     { "source": "/raices-pm", "destination": "https://www.raices.travel/property-management", "permanent": false }
@@ -12,12 +12,6 @@
   "headers": [
     {
       "source": "/branding/(.*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
-      ]
-    },
-    {
-      "source": "/casa-los-curazaos",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]

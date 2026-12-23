@@ -581,13 +581,15 @@
     mountUnits(p);
   }
 
+  function altFoto(p, s, i) { return (p.altFotos && p.altFotos[s]) || p.name + " — foto " + (i + 1); }
+
   function mountGallery(p) {
     var stage = $("[data-gallery-stage]");
     if (!stage) return;
     var thumbs = $("[data-gallery-thumbs]"), counter = $("[data-gallery-counter]");
     var imgs = p.gallery;
     stage.innerHTML = imgs.map(function (s, i) {
-      return '<div class="pd-gallery-slide' + (i === 0 ? " is-active" : "") + '"><img src="' + esc(src(s)) + '" alt="' + esc(p.name) + ' — foto ' + (i + 1) + '" loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async"></div>';
+      return '<div class="pd-gallery-slide' + (i === 0 ? " is-active" : "") + '"><img src="' + esc(src(s)) + '" alt="' + esc(altFoto(p, s, i)) + '" loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async"></div>';
     }).join("");
     if (thumbs) {
       thumbs.innerHTML = imgs.map(function (s, i) {
@@ -664,7 +666,7 @@
       var g = u.gallery || [];
       return '<div class="pd-unit" data-unit="' + ui + '">' +
         '<div class="pd-unit-hero" data-unit-stage>' +
-          g.map(function (s, i) { return '<div class="pd-unit-slide' + (i === 0 ? " is-active" : "") + '"><img src="' + esc(src(s)) + '" alt="' + esc(u.name) + '" loading="lazy" decoding="async"></div>'; }).join("") +
+          g.map(function (s, i) { return '<div class="pd-unit-slide' + (i === 0 ? " is-active" : "") + '"><img src="' + esc(src(s)) + '" alt="' + esc(altFoto(p, s, i)) + '" loading="lazy" decoding="async"></div>'; }).join("") +
           (g.length > 1
             ? '<button type="button" class="pd-unit-nav prev" aria-label="Foto anterior">' + ICON_PREV + '</button>' +
               '<button type="button" class="pd-unit-nav next" aria-label="Foto siguiente">' + ICON_NEXT + '</button>' +

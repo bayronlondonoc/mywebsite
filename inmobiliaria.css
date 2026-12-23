@@ -16,6 +16,7 @@ body.page-inmo {
 .inmo-dark { background: var(--carbon); color: var(--lino); }
 .inmo-deep { background: var(--tinta); color: var(--lino); }
 .inmo-light .kicker, .inmo-light .pd-k { color: var(--arena-ink); }
+h2.pd-k { font-family: var(--font-body); font-weight: 400; line-height: 1.7; max-width: none; text-wrap: wrap; }
 
 .pd-k {
   display: block; font-size: 12px; letter-spacing: 0.36em; text-transform: uppercase;

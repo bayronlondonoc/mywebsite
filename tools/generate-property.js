@@ -8,8 +8,8 @@
  *   node tools/generate-property.js
  *
  * La sección Inmobiliaria salió de la web el 23-dic-2026. Queda solo esta
- * ficha: no está en el menú ni en el sitemap y lleva noindex, pero sí se
- * anuncia en la web. Este script escribe la sección "Disponible ahora" del
+ * ficha: no está en el menú, pero se anuncia en la web y sale en Google
+ * (sitemap, datos estructurados y campo "seo"). Este script escribe la sección "Disponible ahora" del
  * inicio y la línea de arriba de las demás páginas con lo que haya en
  * data/properties.json (campo "inicio"). Si no hay nada, las dos desaparecen.
  * Las otras 12 propiedades están guardadas en
@@ -154,6 +154,9 @@ function validar(properties, codigos) {
     (p.units || []).forEach(function (u) { archivos.push.apply(archivos, u.gallery || []); });
     const ini = p.inicio || {};
     ["titulo", "texto", "linea", "foto", "fotoAlt"].forEach(function (k) { if (!ini[k]) falta("falta inicio." + k + " (sección Disponible ahora)"); });
+    const seo = p.seo || {};
+    ["titulo", "descripcion", "foto", "fotoAlt"].forEach(function (k) { if (!seo[k]) falta("falta seo." + k + " (Google y vista previa al compartir)"); });
+    if (seo.foto) archivos.push(seo.foto);
     if (!p.priceCop) falta("falta priceCop");
     archivos.push(ini.foto || p.cover);
     if (ini.foto2) archivos.push(ini.foto2);
@@ -314,26 +317,105 @@ function escribirDisponible(properties) {
   });
 }
 
+/* ---------- SEO ---------- */
+/* Texto de cada foto según su nombre: luxe-jac-4.jpg -> "Jacuzzi de la cabaña Luxe en Llanogrande" */
+const ESPACIOS = { dec: "Terraza", z: "Terraza", sal: "Sala", sala: "Sala", k: "Cocina", hab: "Habitación", jac: "Jacuzzi", ba: "Baño", gar: "Jardín", jar: "Jardín" };
+function altFotos(p) {
+  const alts = {};
+  let todas = p.gallery.slice();
+  (p.units || []).forEach(function (u) { todas = todas.concat(u.gallery || []); });
+  todas.forEach(function (f) {
+    const m = path.basename(f).match(/^([a-z]+)-([a-z]+)-?\d+\.jpe?g$/);
+    const u = m && (p.units || []).filter(function (x) { return sinTildes(x.name) === m[1]; })[0];
+    if (u && ESPACIOS[m[2]]) alts[f] = ESPACIOS[m[2]] + " de la cabaña " + u.name + " en " + p.zone;
+  });
+  return alts;
+}
+function jsonLd(p) {
+  const ficha = SITE + "/" + RUTAS[p.slug];
+  const abs = function (f) { return SITE + url(f); };
+  const lugar = p.location.split(",").map(function (s) { return s.trim(); });
+  const oferta = {
+    "@type": "Offer", url: ficha, price: p.priceCop, priceCurrency: "COP", availability: "https://schema.org/InStock",
+    businessFunction: "http://purl.org/goodrelations/v1#" + (p.operation === "arriendo" ? "LeaseOut" : "Sell"),
+    seller: { "@type": "Person", name: "Bayron Londoño", url: SITE + "/" }
+  };
+  const datos = [{
+    "@type": "RealEstateListing", "@id": ficha + "#ficha", url: ficha, name: p.seo.titulo.split(" | ")[0], description: p.seo.descripcion,
+    inLanguage: "es-CO", image: [p.seo.foto].concat(p.gallery.slice(0, 8)).map(abs), offers: oferta,
+    mainEntity: {
+      "@type": "Accommodation", name: p.inicio.titulo, description: p.summary,
+      address: { "@type": "PostalAddress", addressLocality: lugar[lugar.length - 2], addressRegion: lugar[lugar.length - 1], addressCountry: "CO" },
+      numberOfBedrooms: p.beds, numberOfBathroomsTotal: p.baths,
+      floorSize: p.area ? { "@type": "QuantitativeValue", value: p.area, unitCode: "MTK" } : undefined,
+      amenityFeature: (p.features || []).map(function (f) { return { "@type": "LocationFeatureSpecification", name: f, value: true }; })
+    }
+  }, {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: p.seo.titulo.split(" | ")[0], item: ficha }
+    ]
+  }];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": datos }).replace(/</g, "\\u003c");
+}
+function escribirSitemap(properties) {
+  const f = path.join(ROOT, "sitemap.xml"), src = fs.readFileSync(f, "utf8");
+  const re = /(  <!-- PROPIEDADES:INICIO -->\n)[\s\S]*?(  <!-- PROPIEDADES:FIN -->)/;
+  if (!re.test(src)) throw new Error("No están las marcas PROPIEDADES en sitemap.xml");
+  const urls = properties.map(function (p) {
+    return "  <url>\n    <loc>" + SITE + "/" + RUTAS[p.slug] + "</loc>\n    <priority>0.9</priority>\n" +
+      p.gallery.map(function (g) { return "    <image:image><image:loc>" + SITE + esc(url(g)) + "</image:loc></image:image>\n"; }).join("") + "  </url>\n";
+  }).join("");
+  fs.writeFileSync(f, src.replace(re, function (_, a, b) { return a + urls + b; }), "utf8");
+}
+/* Los textos van también en el HTML (inmobiliaria.js los vuelve a dibujar igual):
+   así los leen los buscadores y las vistas previas que no ejecutan JavaScript. */
+function filasHTML(l) {
+  return (l || []).map(function (s) { return '<div class="pd-spec"><span class="pd-spec-label">' + esc(s.label) + '</span><span class="pd-spec-value">' + esc(s.value) + '</span></div>'; }).join("");
+}
+function listaHTML(l) { return '<ul class="pd-list">' + l.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
+function featuresHTML(p) {
+  if (!p.featuresGroups) return p.features ? listaHTML(p.features) : "";
+  return [["Interiores", p.featuresGroups.internas], ["Exteriores y zonas comunes", p.featuresGroups.externas]]
+    .filter(function (g) { return g[1] && g[1].length; })
+    .map(function (g) { return '<div class="pd-features-group"><h3>' + g[0] + "</h3>" + listaHTML(g[1]) + "</div>"; }).join("");
+}
+function entornoHTML(p) {
+  return p.entorno.map(function (g) { return '<div class="pd-entorno-group"><h3>' + esc(g.category) + "</h3>" + listaHTML(g.items) + "</div>"; }).join("");
+}
+function unidadesHTML(p) {
+  return p.units.map(function (u) { return '<div class="pd-unit"><h3 class="pd-unit-name">' + esc(u.name) + '</h3><p class="pd-unit-summary">' + esc(u.summary) + '</p></div>'; }).join("");
+}
+
 /* ---------- Ficha ---------- */
 function pageHTML(p) {
   const g = p.gallery;
   const ficha = SITE + "/" + RUTAS[p.slug];
   const msg = "Hola Bayron, me interesa " + p.name + (p.codigo ? " (código " + p.codigo + ")" : "") + ", que vi en tu web.";
-  const k = function (t, extra) { return '<span class="pd-k"' + (extra || "") + '>' + t + '</span>'; };
+  const k = function (t) { return '<span class="pd-k">' + t + '</span>'; };
+  const h = function (t) { return '<h2 class="pd-k">' + t + '</h2>'; };
   return '<!DOCTYPE html>\n' +
 '<html lang="es">\n' +
 '<head>\n' +
 '  <meta charset="UTF-8">\n' +
 '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-'  <title>' + esc(p.name) + ' — Bayron Londoño</title>\n' +
-'  <meta name="description" content="' + esc(p.summary) + '">\n' +
-'  <meta name="robots" content="noindex, nofollow">\n' +
+'  <title>' + esc(p.seo.titulo) + '</title>\n' +
+'  <meta name="description" content="' + esc(p.seo.descripcion) + '">\n' +
+'  <meta name="robots" content="index, follow, max-image-preview:large">\n' +
 '  <link rel="canonical" href="' + ficha + '">\n' +
 '  <meta property="og:type" content="website">\n' +
 '  <meta property="og:url" content="' + ficha + '">\n' +
-'  <meta property="og:title" content="' + esc(p.name) + '">\n' +
-'  <meta property="og:description" content="' + esc(p.summary) + '">\n' +
-'  <meta property="og:image" content="' + SITE + esc(url(p.cover)) + '">\n' +
+'  <meta property="og:title" content="' + esc(p.seo.titulo.split(" | ")[0]) + '">\n' +
+'  <meta property="og:description" content="' + esc(p.seo.descripcion) + '">\n' +
+'  <meta property="og:image" content="' + SITE + esc(url(p.seo.foto)) + '">\n' +
+'  <meta property="og:image:width" content="1200">\n' +
+'  <meta property="og:image:height" content="630">\n' +
+'  <meta property="og:image:alt" content="' + esc(p.seo.fotoAlt) + '">\n' +
+'  <meta property="og:locale" content="es_CO">\n' +
+'  <meta property="og:site_name" content="Bayron Londoño">\n' +
+'  <meta name="twitter:card" content="summary_large_image">\n' +
+'  <script type="application/ld+json">' + jsonLd(p) + '</script>\n' +
 '  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">\n' +
 '  <link rel="preconnect" href="https://fonts.googleapis.com">\n' +
 '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -371,7 +453,7 @@ navHTML() + '\n' +
 '    <div class="wrap">\n' +
 '      <div class="pd-gallery-frame">\n' +
 '        <div class="pd-gallery-stage" data-gallery-stage>\n' +
-'          <div class="pd-gallery-slide is-active"><img src="' + esc(url(g[0])) + '" alt="' + esc(p.name) + '"></div>\n' +
+'          <div class="pd-gallery-slide is-active"><img src="' + esc(url(g[0])) + '" alt="' + esc(p.altFotos[g[0]] || p.name) + '"></div>\n' +
 '        </div>\n' +
 '        <button type="button" class="pd-gallery-arrow prev" data-gallery-prev aria-label="Foto anterior">' + CHEVRON_L + '</button>\n' +
 '        <button type="button" class="pd-gallery-arrow next" data-gallery-next aria-label="Foto siguiente">' + CHEVRON_R + '</button>\n' +
@@ -383,7 +465,7 @@ navHTML() + '\n' +
 (p.investment ?
 '  <section class="pd-section inmo-light">\n' +
 '    <div class="wrap">\n' +
-'      ' + k("Oportunidad de inversión") + '\n' +
+'      ' + h("Oportunidad de inversión") + '\n' +
 '      <div data-pd-investment></div>\n' +
 '    </div>\n' +
 '  </section>\n\n' : '') +
@@ -399,25 +481,25 @@ navHTML() + '\n' +
 '      <div>\n' +
 '        <div class="pd-facts" data-pd-facts></div>\n' +
 '        <div class="pd-block" data-pd-block>\n' +
-'          ' + k("Ficha técnica") + '\n' +
-'          <div class="pd-specs" data-pd-specs></div>\n' +
+'          ' + h("Ficha técnica") + '\n' +
+'          <div class="pd-specs" data-pd-specs>' + filasHTML(p.specs) + '</div>\n' +
 '        </div>\n' +
 (p.legal ?
 '        <div class="pd-block">\n' +
-'          ' + k("Situación legal y costos") + '\n' +
-'          <div class="pd-specs pd-legal" data-pd-legal></div>\n' +
+'          ' + h("Situación legal y costos") + '\n' +
+'          <div class="pd-specs pd-legal" data-pd-legal>' + filasHTML(p.legal) + '</div>\n' +
 '        </div>\n' : '') +
 '        <div class="pd-block">\n' +
-'          ' + k("Descripción") + '\n' +
-'          <div class="pd-description" data-pd-description></div>\n' +
+'          ' + h("Descripción") + '\n' +
+'          <div class="pd-description" data-pd-description>' + p.description.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '</div>\n' +
 '        </div>\n' +
 '        <div class="pd-block">\n' +
-'          ' + k("Características") + '\n' +
-'          <div data-pd-features></div>\n' +
+'          ' + h("Características") + '\n' +
+'          <div data-pd-features>' + featuresHTML(p) + '</div>\n' +
 '        </div>\n' +
 '        <div class="pd-block">\n' +
-'          ' + k("Ubicación y entorno") + '\n' +
-(p.entorno ? '          <div class="pd-entorno" data-pd-entorno></div>\n' : '') +
+'          ' + h("Ubicación y entorno") + '\n' +
+(p.entorno ? '          <div class="pd-entorno" data-pd-entorno>' + entornoHTML(p) + '</div>\n' : '') +
 (p.map ? '          <div class="pd-map"><iframe data-pd-map title="Mapa del sector" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>\n' : '') +
 '          <p class="pd-map-note">El mapa muestra el sector. La dirección exacta se comparte por WhatsApp al coordinar la visita.</p>\n' +
 '        </div>\n' +
@@ -436,8 +518,8 @@ navHTML() + '\n' +
 (p.units ?
 '  <section class="pd-section inmo-dark">\n' +
 '    <div class="wrap">\n' +
-'      ' + k("Las unidades") + '\n' +
-'      <div class="pd-units" data-pd-units></div>\n' +
+'      ' + h("Las unidades") + '\n' +
+'      <div class="pd-units" data-pd-units>' + unidadesHTML(p) + '</div>\n' +
 '    </div>\n' +
 '  </section>\n\n' : '') +
 '</main>\n\n' +
@@ -458,6 +540,7 @@ async function main() {
   validar(properties, codigos);
   const siguiente = registrarCodigos(properties, codigos);
   await actualizarTrm();
+  properties.forEach(function (p) { p.altFotos = altFotos(p); });
   syncCatalogo(properties);
   CACHE_V = cacheVersion();
 
@@ -467,6 +550,7 @@ async function main() {
   });
 
   escribirDisponible(properties);
+  escribirSitemap(properties);
   console.log("  Disponible ahora: " + properties.length + " en el inicio y en la línea de arriba");
 
   console.log("\n" + properties.length + " ficha generada.");

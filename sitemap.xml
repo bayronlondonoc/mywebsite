@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bayronlondono.com/</loc>
     <priority>1.0</priority>
@@ -28,4 +28,34 @@
     <loc>https://bayronlondono.com/creditos</loc>
     <priority>0.3</priority>
   </url>
+  <!-- PROPIEDADES:INICIO -->
+  <url>
+    <loc>https://bayronlondono.com/casa-los-curazaos</loc>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-z1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-gar-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-dec-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-dec-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-k-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-sal-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-sal-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-sala-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-k-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-k-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-hab-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-hab-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-hab-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-jac-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-jac-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-jac-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-jac-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-dec-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-gar-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-dec-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-dec-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/comfort-dec-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/luxe-ba-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bayronlondono.com/assets/inmobiliaria/cabanas-llanogrande/prestige-z3.jpg</image:loc></image:image>
+  </url>
+  <!-- PROPIEDADES:FIN -->
 </urlset>

@@ -40,11 +40,12 @@ texto, datos, línea y fotos). Para sumar una propiedad: agregarla ahí, poner s
 dirección en `RUTAS` y publicar sus fotos en `.vercelignore`. Para quitarla:
 sacarla del archivo. Sin propiedades, la sección y la línea desaparecen.
 
-## Ficha privada (/casa-los-curazaos)
+## Ficha de las cabañas (/casa-los-curazaos)
 
 La sección Inmobiliaria y la página de Property Management salieron de la web el
-23-dic-2026. Queda solo la ficha de venta de las cabañas, que se comparte por
-enlace: no está en el menú ni en el sitemap y lleva `noindex`.
+23-dic-2026. Queda solo la ficha de venta de las cabañas, que no está en el
+menú pero sí en el inicio y en Google: el generador escribe su título, descripción,
+datos estructurados y sitemap desde el campo `seo` de `data/properties.json`.
 
 ```
 casa-los-curazaos.html            la escribe el generador, no se edita a mano
