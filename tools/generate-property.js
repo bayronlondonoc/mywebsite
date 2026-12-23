@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * FICHA PRIVADA DE LAS CABAÑAS — escribe casa-de-los-curazaos.html a partir de
+ * FICHA PRIVADA DE LAS CABAÑAS — escribe casa-los-curazaos.html a partir de
  * data/properties.json y sincroniza los datos en lib/inmobiliaria-catalogo.js.
  *
  * Uso (desde la carpeta "Web personal"):
@@ -26,7 +26,7 @@ const CODIGOS_PATH = path.join(ROOT, "data", "codigos.json");
 const CATALOGO_PATH = path.join(ROOT, "lib", "inmobiliaria-catalogo.js");
 /* Dirección de cada ficha. Va aquí y no en los datos porque el nombre está en
    la lista de términos privados: Bayron lo quiso solo en la dirección. */
-const RUTAS = { "cabanas-llanogrande": "casa-de-los-curazaos" };
+const RUTAS = { "cabanas-llanogrande": "casa-los-curazaos" };
 /* Lista privada de nombres de edificios, proyectos y direcciones. Vive en
    "nuevas propiedades/", que no sube a GitHub ni a Vercel. */
 const TERMINOS_PATH = path.join(ROOT, "nuevas propiedades", "terminos-privados.txt");

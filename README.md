@@ -31,14 +31,14 @@ Vercel, conectado a este repositorio. Cada push a `main` publica automáticament
 - WhatsApp único: +57 304 523 3103 (`contact.whatsapp` en `lib/manifest.js`).
 - Al cambiar CSS o JS, actualizar el `?v=YYYYMMDD` en los HTML.
 
-## Ficha privada (/casa-de-los-curazaos)
+## Ficha privada (/casa-los-curazaos)
 
 La sección Inmobiliaria y la página de Property Management salieron de la web el
 23-dic-2026. Queda solo la ficha de venta de las cabañas, que se comparte por
 enlace: no está en el menú ni en el sitemap y lleva `noindex`.
 
 ```
-casa-de-los-curazaos.html            la escribe el generador, no se edita a mano
+casa-los-curazaos.html            la escribe el generador, no se edita a mano
 inmobiliaria.css / .js               estilos y lógica de la ficha
 lib/inmobiliaria-catalogo.js         bloque de datos generado
 data/properties.json                 los datos de la ficha (fuente de verdad)
