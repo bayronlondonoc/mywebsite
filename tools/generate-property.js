@@ -8,8 +8,11 @@
  *   node tools/generate-property.js
  *
  * La sección Inmobiliaria salió de la web el 23-dic-2026. Queda solo esta
- * ficha, que Bayron comparte por enlace: no está en el menú, ni en el
- * sitemap, y lleva noindex. Las otras 12 propiedades están guardadas en
+ * ficha: no está en el menú ni en el sitemap y lleva noindex, pero sí se
+ * anuncia en la web. Este script escribe la sección "Disponible ahora" del
+ * inicio y la línea de arriba de las demás páginas con lo que haya en
+ * data/properties.json (campo "inicio"). Si no hay nada, las dos desaparecen.
+ * Las otras 12 propiedades están guardadas en
  * data/properties-archivadas.json.
  *
  * Node puro, sin dependencias. Antes de escribir revisa los datos (campos,
@@ -149,6 +152,11 @@ function validar(properties, codigos) {
     if (!p.gallery || !p.gallery.length) falta("la galería está vacía");
     const archivos = [p.cover].concat(p.gallery || [], p.heroVideo ? [p.heroVideo] : []);
     (p.units || []).forEach(function (u) { archivos.push.apply(archivos, u.gallery || []); });
+    const ini = p.inicio || {};
+    ["titulo", "texto", "linea", "foto", "fotoAlt"].forEach(function (k) { if (!ini[k]) falta("falta inicio." + k + " (sección Disponible ahora)"); });
+    if (!p.priceCop) falta("falta priceCop");
+    archivos.push(ini.foto || p.cover);
+    if (ini.foto2) archivos.push(ini.foto2);
     archivos.forEach(function (f) {
       if (!f) return falta("falta cover");
       const abs = path.join(ROOT, f);
@@ -257,6 +265,53 @@ function footerHTML() {
 '    <p class="footer-meta">© <span data-year>2026</span> Bayron Londoño · Antioquia, Colombia</p>\n' +
 '  </div>\n' +
 '</footer>\n';
+}
+
+/* ---------- "Disponible ahora": sección del inicio y línea de las demás ---------- */
+function disponibleHTML(properties) {
+  if (!properties.length) return "";
+  return '  <section class="disp" id="disponible" aria-labelledby="disp-titulo">\n' +
+'    <div class="wrap wrap-wide">\n' +
+'      <header class="disp-head">\n' +
+'        <p class="num reveal">Servicios adicionales · Venta y arriendo</p>\n' +
+'        <h2 class="reveal" id="disp-titulo">Disponible <em>ahora.</em></h2>\n' +
+'        <p class="disp-intro reveal">Además de mi trabajo de siempre, también te ayudo a comprar o a arrendar. Esto es lo que tengo hoy.</p>\n' +
+'      </header>\n' +
+properties.map(function (p) {
+  const i = p.inicio;
+  return '      <a class="disp-item" href="/' + RUTAS[p.slug] + '" data-view aria-label="' + esc(i.titulo) + ', ' + OPERATIONS[p.operation].toLowerCase() + ', ' + cop(p.priceCop) + '">\n' +
+'        <div class="disp-fotos">\n' +
+'          <figure class="disp-foto curtain reveal"><img class="curtain-img" src="' + url(i.foto) + '" alt="' + esc(i.fotoAlt) + '" width="1600" height="1067" loading="lazy" decoding="async"></figure>\n' +
+(i.foto2 ? '          <div class="disp-foto2" data-flota><figure class="curtain reveal"><img class="curtain-img" src="' + url(i.foto2) + '" alt="' + esc(i.foto2Alt) + '" width="700" height="1050" loading="lazy" decoding="async"></figure></div>\n' : '') +
+'        </div>\n' +
+'        <div class="disp-texto">\n' +
+'          <p class="disp-op reveal">' + OPERATIONS[p.operation] + ' · ' + esc(p.zone) + '</p>\n' +
+'          <h3 class="reveal">' + esc(i.titulo) + '</h3>\n' +
+'          <p class="disp-desc reveal">' + esc(i.texto) + '</p>\n' +
+((i.datos || []).length ? '          <ul class="disp-datos reveal">' + i.datos.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>\n' : '') +
+'          <p class="disp-precio reveal">' + cop(p.priceCop) + (p.operation === "arriendo" ? ' <small>al mes</small>' : '') + '</p>\n' +
+'          <span class="band-go reveal">Ver fotos y detalles <span class="arrow">→</span></span>\n' +
+'        </div>\n' +
+'      </a>\n';
+}).join("") +
+'    </div>\n' +
+'  </section>\n';
+}
+function lineaHTML(properties) {
+  if (!properties.length) return "";
+  const una = properties.length === 1;
+  return '<a class="aviso" href="' + (una ? "/" + RUTAS[properties[0].slug] : "/#disponible") + '"><span>Disponible: ' +
+    (una ? esc(properties[0].inicio.linea) : properties.length + " propiedades para comprar o arrendar") + '</span> <span class="arrow" aria-hidden="true">→</span></a>\n';
+}
+function escribirDisponible(properties) {
+  const paginas = { "index.html": disponibleHTML(properties) };
+  ["fotografia", "ia", "raices", "vereda", "portafolio"].forEach(function (n) { paginas[n + ".html"] = lineaHTML(properties); });
+  Object.keys(paginas).forEach(function (f) {
+    const abs = path.join(ROOT, f), src = fs.readFileSync(abs, "utf8");
+    const re = /(<!-- DISPONIBLE:INICIO[^\n]*-->\n)[\s\S]*?(<!-- DISPONIBLE:FIN -->)/;
+    if (!re.test(src)) throw new Error("No están las marcas DISPONIBLE en " + f);
+    fs.writeFileSync(abs, src.replace(re, function (_, a, b) { return a + paginas[f] + b; }), "utf8");
+  });
 }
 
 /* ---------- Ficha ---------- */
@@ -410,6 +465,9 @@ async function main() {
     fs.writeFileSync(path.join(ROOT, RUTAS[p.slug] + ".html"), pageHTML(p), "utf8");
     console.log("  ficha: /" + RUTAS[p.slug]);
   });
+
+  escribirDisponible(properties);
+  console.log("  Disponible ahora: " + properties.length + " en el inicio y en la línea de arriba");
 
   console.log("\n" + properties.length + " ficha generada.");
   console.log("Próximo código de arriendo libre: " + siguiente);

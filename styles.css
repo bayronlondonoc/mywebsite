@@ -159,7 +159,7 @@ h3 { font-size: clamp(22px, 2.6vw, 30px); }
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: 22px var(--gutter);
-  transition: background var(--slow) var(--ease-out), padding var(--slow) var(--ease-out), border-color var(--slow) var(--ease-out);
+  transition: background var(--slow) var(--ease-out), padding var(--slow) var(--ease-out), border-color var(--slow) var(--ease-out), top 0.5s var(--ease-out);
   border-bottom: 1px solid transparent;
 }
 .nav.is-solid {
@@ -261,6 +261,59 @@ html.js .manifiesto .rule:not(.is-visible) { transform: scaleX(0); }
 .manifiesto p { margin-left: auto; margin-right: auto; }
 .manifiesto .lead { max-width: 60ch; }
 .manifiesto .manifiesto-body { max-width: 66ch; }
+
+/* -------------------------------------------------------------
+   9b. "Disponible ahora" (inicio) + línea de arriba (demás páginas)
+       El contenido lo escribe tools/generate-property.js
+   ------------------------------------------------------------- */
+.disp { background: var(--lino); color: var(--tinta); padding: 0 0 clamp(96px, 12vw, 170px); overflow: clip; }
+.disp-head {
+  display: grid; grid-template-columns: 1fr minmax(0, 40ch); column-gap: 40px; align-items: end;
+  border-top: 1px solid var(--line-light); padding-top: clamp(40px, 5vw, 72px); margin-bottom: clamp(44px, 5.5vw, 84px);
+}
+.disp-head .num { grid-column: 1 / -1; color: #7F5C3A; }
+.disp-head h2 { font-size: clamp(46px, 8.4vw, 124px); line-height: 0.95; max-width: none; font-weight: 500; }
+.disp-intro { padding-bottom: 0.5em; opacity: 0.86; }
+.disp-item { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 84px); align-items: stretch; }
+.disp-item + .disp-item { margin-top: clamp(80px, 10vw, 150px); }
+.disp-item:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.disp-item:nth-of-type(even) .disp-fotos { order: 2; }
+.disp-fotos { position: relative; padding-bottom: clamp(40px, 5vw, 76px); }
+.disp-foto { position: relative; overflow: hidden; height: 100%; min-height: min(36vw, 530px); }
+.disp-foto img, .disp-foto2 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.disp-foto2 { position: absolute; right: clamp(20px, 3.4vw, 54px); bottom: 0; width: 25%; border: clamp(5px, 0.6vw, 10px) solid var(--lino); background: var(--lino); }
+.disp-foto2 figure { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+.disp-texto { padding-bottom: clamp(40px, 5vw, 76px); }
+.disp-op { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 400; color: #7F5C3A; margin-bottom: 18px; }
+.disp h3 { font-size: clamp(32px, 3.3vw, 50px); line-height: 1.04; }
+.disp-desc { margin-top: 20px; max-width: 42ch; opacity: 0.86; }
+.disp-datos { list-style: none; padding: 0; margin-top: 28px; }
+.disp-datos li { padding: 11px 0; border-top: 1px solid var(--line-light); font-size: 16px; }
+.disp-datos li:last-child { border-bottom: 1px solid var(--line-light); }
+.disp-precio { font-family: var(--font-display); font-weight: 600; font-variant-numeric: lining-nums; font-size: clamp(32px, 3.1vw, 46px); line-height: 1.1; margin-top: 30px; white-space: nowrap; }
+.disp-precio small { font-size: 0.5em; font-weight: 500; }
+.disp .band-go { margin-top: 26px; font-weight: 400; }
+.disp-item:hover .band-go .arrow { transform: translateX(10px); }
+@media (hover: hover) {
+  html.js .disp-item:hover .curtain.is-visible .curtain-img { transform: scale(1.035); }
+}
+
+.aviso {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 99; height: 38px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px;
+  background: var(--tinta); color: var(--lino); font-size: 14px; font-weight: 400; line-height: 1; letter-spacing: 0.02em; white-space: nowrap;
+}
+.aviso span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.aviso .arrow { transition: transform 0.4s var(--ease-out); }
+.aviso:hover .arrow { transform: translateX(5px); }
+.aviso ~ .nav:not(.is-solid) { top: 38px; }
+.aviso ~ .nav.menu-open { top: 0; }
+body.page-raices .aviso { background: var(--rc-tierra); color: var(--rc-arena); }
+body.page-vereda .aviso { background: var(--vr-palma); color: var(--vr-arena); }
+/* Portada verde de Vereda: menú claro mientras está arriba */
+body.page-vereda .nav:not(.is-solid):not(.menu-open) :is(.nav-brand, .nav-links a:not(.nav-portafolio)) { color: var(--vr-arena); }
+body.page-vereda .nav:not(.is-solid):not(.menu-open) .nav-toggle span { background: var(--vr-arena); }
+body.page-ia .aviso { background: var(--ia-3); color: var(--ia-ink); }
 
 /* -------------------------------------------------------------
    10. Transición "¿Qué hago?"
@@ -662,8 +715,18 @@ body.page-vereda .quote { background: var(--vr-tierra); }
   .nav.menu-open .nav-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
 }
 
+@media (max-width: 899px) {
+  .disp-head { grid-template-columns: 1fr; row-gap: 22px; }
+  .disp-intro { padding-bottom: 0; }
+  .disp-item, .disp-item:nth-of-type(even) { grid-template-columns: 1fr; gap: 30px; }
+  .disp-item:nth-of-type(even) .disp-fotos { order: 0; }
+  .disp-foto { margin-left: calc(var(--gutter) * -1); height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+  .disp-foto2 { width: 36%; right: 0; }
+  .disp-texto { padding-bottom: 0; }
+}
 @media (max-width: 719px) {
   body { font-size: 16px; }
+  .aviso { font-size: 13px; letter-spacing: 0; }
   .hero-media { inset: 0; }
   .museo-grid { grid-template-columns: 1fr; max-width: 440px; }
   .obra--wide { grid-column: 1 / -1; }

@@ -12,6 +12,8 @@
 
 body.page-raices.on-hero .nav:not(.is-solid):not(.menu-open) .nav-toggle span { background: var(--rc-arena); }
 
+body.page-raices.on-hero .nav.menu-open :is(.nav-brand, .nav-links a:not(.nav-portafolio)) { color: var(--rc-tierra); }
+
 /* --- Portada --- */
 .rv-hero { position: relative; background: var(--rc-bg); color: var(--rc-arena); }
 .rv-hero-sticky { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
@@ -36,6 +38,7 @@ html.js .rv-line + .rv-line > span { animation-delay: 0.28s; }
 .rv-clock { font-size: 14px; white-space: nowrap; }
 .rv-clock strong { font-weight: 500; font-variant-numeric: tabular-nums; }
 .rv-video-btn { position: absolute; right: clamp(20px, 5vw, 64px); top: 96px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(230,202,178,0.6); background: rgba(34,16,8,0.35); color: var(--rc-arena); cursor: pointer; display: grid; place-items: center; }
+.aviso ~ main .rv-video-btn { top: 134px; }
 .rv-video-btn[hidden] { display: none; }
 .rv-video-btn span { width: 11px; height: 13px; border: solid currentColor; border-width: 0 3px; }
 .rv-video-btn.is-paused span { width: 0; height: 0; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; margin-left: 3px; }

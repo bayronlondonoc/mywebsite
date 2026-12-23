@@ -31,6 +31,15 @@ Vercel, conectado a este repositorio. Cada push a `main` publica automáticament
 - WhatsApp único: +57 304 523 3103 (`contact.whatsapp` en `lib/manifest.js`).
 - Al cambiar CSS o JS, actualizar el `?v=YYYYMMDD` en los HTML.
 
+## Disponible ahora
+
+La sección "Disponible ahora" del inicio y la línea de arriba de Fotografía, IA,
+Raíces, Vereda y Portafolio las escribe `tools/generate-property.js` entre las
+marcas `DISPONIBLE`. Salen de `data/properties.json` (campo `inicio`: título,
+texto, datos, línea y fotos). Para sumar una propiedad: agregarla ahí, poner su
+dirección en `RUTAS` y publicar sus fotos en `.vercelignore`. Para quitarla:
+sacarla del archivo. Sin propiedades, la sección y la línea desaparecen.
+
 ## Ficha privada (/casa-los-curazaos)
 
 La sección Inmobiliaria y la página de Property Management salieron de la web el

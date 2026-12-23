@@ -253,6 +253,19 @@
     });
   }
 
+  /* --- "Disponible ahora": la foto pequeña flota un poco sobre la grande al bajar --- */
+  function initDisponible() {
+    if (reduced || !window.gsap || !window.ScrollTrigger) return;
+    if (matchMedia("(max-width: 899px)").matches) return;
+    $$("[data-flota]").forEach(function (el) {
+      gsap.fromTo(el, { y: 70 }, {
+        y: -50,
+        ease: "none",
+        scrollTrigger: { trigger: el.parentNode, start: "top bottom", end: "bottom top", scrub: 0.8 }
+      });
+    });
+  }
+
   /* --- WhatsApp: cada botón puede llevar su propio mensaje (data-wa-msg) --- */
   function initContact() {
     var c = data.contact || {};
@@ -293,6 +306,7 @@
     safe(initSmoothAnchors, "initSmoothAnchors");
     safe(initReveals, "initReveals");
     safe(initHeroParallax, "initHeroParallax");
+    safe(initDisponible, "initDisponible");
     safe(initViewPill, "initViewPill");
     safe(initLightbox, "initLightbox");
     safe(initVerMas, "initVerMas");
